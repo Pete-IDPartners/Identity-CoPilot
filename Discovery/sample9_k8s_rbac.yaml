@@ -1,0 +1,154 @@
+# Kubernetes RBAC configuration for the Payments microservices platform
+# Team: Platform Engineering
+# Last reviewed: 2026-02-01
+
+---
+# Developer role - can view and manage their own namespace resources
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  namespace: payments-dev
+  name: developer
+rules:
+  # Developers can manage pods, services, deployments in their namespace
+  - apiGroups: ["", "apps", "batch"]
+    resources: ["pods", "services", "deployments", "jobs", "configmaps"]
+    verbs: ["get", "list", "watch", "create", "update", "delete"]
+  # Developers can view but not modify secrets
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["get", "list"]
+  # Developers can view logs
+  - apiGroups: [""]
+    resources: ["pods/log"]
+    verbs: ["get", "list"]
+  # Developers cannot modify resource quotas or limit ranges
+  # (explicitly excluded - handled by platform team)
+
+---
+# Developer role in staging - more restricted
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  namespace: payments-staging
+  name: developer-staging
+rules:
+  # In staging, developers can only view resources, not modify them
+  - apiGroups: ["", "apps", "batch"]
+    resources: ["pods", "services", "deployments", "jobs", "configmaps"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["get", "list"]
+  - apiGroups: [""]
+    resources: ["pods/log"]
+    verbs: ["get", "list"]
+
+---
+# SRE role - can manage everything across namespaces
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: sre-full-access
+rules:
+  # SREs have full access to all resources in payments namespaces
+  - apiGroups: ["*"]
+    resources: ["*"]
+    verbs: ["*"]
+
+---
+# SRE ClusterRoleBinding - but only for payments-* namespaces
+# NOTE: Kubernetes doesn't natively support namespace-pattern bindings.
+# This is enforced via OPA Gatekeeper constraint below.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: sre-payments-binding
+subjects:
+  - kind: Group
+    name: platform-sre
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole
+  name: sre-full-access
+  apiGroup: rbac.authorization.k8s.io
+
+---
+# On-call engineer - can restart pods and scale deployments in production
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  namespace: payments-prod
+  name: oncall-engineer
+rules:
+  # Can view all resources
+  - apiGroups: ["", "apps", "batch"]
+    resources: ["pods", "services", "deployments", "jobs", "configmaps"]
+    verbs: ["get", "list", "watch"]
+  # Can delete pods (to restart them)
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["delete"]
+  # Can scale deployments
+  - apiGroups: ["apps"]
+    resources: ["deployments/scale"]
+    verbs: ["get", "update"]
+  # Can view logs for debugging
+  - apiGroups: [""]
+    resources: ["pods/log"]
+    verbs: ["get", "list"]
+  # Cannot modify secrets, configmaps, or deployments directly
+  # Cannot create new resources in production
+
+---
+# Read-only auditor role across all namespaces
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: auditor-readonly
+rules:
+  - apiGroups: ["", "apps", "batch", "rbac.authorization.k8s.io"]
+    resources: ["*"]
+    verbs: ["get", "list", "watch"]
+  # Auditors explicitly cannot view secret values
+  # They can see that secrets exist but not their contents
+
+---
+# CI/CD service account - can deploy to staging and prod
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  namespace: payments-prod
+  name: cicd-deployer
+rules:
+  # Can manage deployments and services
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get", "list", "create", "update", "patch"]
+  - apiGroups: [""]
+    resources: ["services", "configmaps"]
+    verbs: ["get", "list", "create", "update", "patch"]
+  # Can create and update secrets (for pulling images, TLS certs)
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["get", "list", "create", "update"]
+  # Cannot delete anything in production
+  # Cannot modify RBAC roles or bindings
+
+---
+# OPA Gatekeeper constraint: block developers from production namespace
+# (defense in depth - even if someone creates a binding, OPA blocks it)
+apiVersion: constraints.gatekeeper.sh/v1beta1
+kind: K8sBlockNamespace
+metadata:
+  name: block-dev-prod-access
+spec:
+  match:
+    kinds:
+      - apiGroups: ["*"]
+        kinds: ["*"]
+    namespaces: ["payments-prod"]
+  parameters:
+    blockedGroups:
+      - "developers"
+    message: "Developers are not allowed to access production namespaces directly. Use the CI/CD pipeline for deployments."

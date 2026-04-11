@@ -1,0 +1,158 @@
+{
+  "Description": "AWS IAM policies for the DataLake team. These control access to S3 data buckets, Glue ETL jobs, Athena queries, and Redshift clusters used by the analytics platform.",
+
+  "Policies": [
+    {
+      "PolicyName": "DataAnalystAccess",
+      "Description": "Read-only access for data analysts",
+      "Statement": [
+        {
+          "Sid": "AllowS3ReadOnAnalyticsBuckets",
+          "Effect": "Allow",
+          "Action": ["s3:GetObject", "s3:ListBucket"],
+          "Resource": [
+            "arn:aws:s3:::company-analytics-*",
+            "arn:aws:s3:::company-analytics-*/*"
+          ]
+        },
+        {
+          "Sid": "AllowAthenaQueries",
+          "Effect": "Allow",
+          "Action": ["athena:StartQueryExecution", "athena:GetQueryResults", "athena:GetQueryExecution"],
+          "Resource": "*",
+          "Condition": {
+            "StringEquals": {
+              "athena:workGroup": "analysts"
+            }
+          }
+        },
+        {
+          "Sid": "DenyPIIBucketAccess",
+          "Effect": "Deny",
+          "Action": "s3:*",
+          "Resource": [
+            "arn:aws:s3:::company-analytics-pii",
+            "arn:aws:s3:::company-analytics-pii/*"
+          ]
+        },
+        {
+          "Sid": "DenyRawDataAccess",
+          "Effect": "Deny",
+          "Action": "s3:*",
+          "Resource": [
+            "arn:aws:s3:::company-raw-ingestion-*",
+            "arn:aws:s3:::company-raw-ingestion-*/*"
+          ]
+        }
+      ]
+    },
+    {
+      "PolicyName": "DataEngineerAccess",
+      "Description": "Read-write for engineers managing ETL pipelines",
+      "Statement": [
+        {
+          "Sid": "AllowS3FullOnAnalyticsBuckets",
+          "Effect": "Allow",
+          "Action": "s3:*",
+          "Resource": [
+            "arn:aws:s3:::company-analytics-*",
+            "arn:aws:s3:::company-analytics-*/*"
+          ]
+        },
+        {
+          "Sid": "AllowS3ReadOnRawIngestion",
+          "Effect": "Allow",
+          "Action": ["s3:GetObject", "s3:ListBucket"],
+          "Resource": [
+            "arn:aws:s3:::company-raw-ingestion-*",
+            "arn:aws:s3:::company-raw-ingestion-*/*"
+          ]
+        },
+        {
+          "Sid": "AllowGlueJobManagement",
+          "Effect": "Allow",
+          "Action": ["glue:*Job*", "glue:*Crawler*", "glue:GetDatabase*", "glue:GetTable*"],
+          "Resource": "*"
+        },
+        {
+          "Sid": "DenyPIIBucketAccess",
+          "Effect": "Deny",
+          "Action": "s3:*",
+          "Resource": [
+            "arn:aws:s3:::company-analytics-pii",
+            "arn:aws:s3:::company-analytics-pii/*"
+          ]
+        },
+        {
+          "Sid": "DenyBucketDeletion",
+          "Effect": "Deny",
+          "Action": ["s3:DeleteBucket", "s3:DeleteBucketPolicy"],
+          "Resource": "*"
+        }
+      ]
+    },
+    {
+      "PolicyName": "DataStewardAccess",
+      "Description": "Data stewards can access PII data and manage data classification",
+      "Statement": [
+        {
+          "Sid": "AllowPIIBucketAccess",
+          "Effect": "Allow",
+          "Action": ["s3:GetObject", "s3:ListBucket", "s3:PutObject"],
+          "Resource": [
+            "arn:aws:s3:::company-analytics-pii",
+            "arn:aws:s3:::company-analytics-pii/*"
+          ],
+          "Condition": {
+            "Bool": {
+              "aws:MultiFactorAuthPresent": "true"
+            }
+          }
+        },
+        {
+          "Sid": "AllowRedshiftQueryOnPII",
+          "Effect": "Allow",
+          "Action": ["redshift:GetClusterCredentials", "redshift-data:ExecuteStatement"],
+          "Resource": "arn:aws:redshift:*:*:cluster:pii-cluster",
+          "Condition": {
+            "Bool": {
+              "aws:MultiFactorAuthPresent": "true"
+            },
+            "IpAddress": {
+              "aws:SourceIp": "10.0.0.0/8"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "PolicyName": "PlatformAdminAccess",
+      "Description": "Full admin access for the data platform team",
+      "Statement": [
+        {
+          "Sid": "AllowFullS3Access",
+          "Effect": "Allow",
+          "Action": "s3:*",
+          "Resource": "*",
+          "Condition": {
+            "StringLike": {
+              "s3:prefix": ["company-analytics-*", "company-raw-ingestion-*"]
+            }
+          }
+        },
+        {
+          "Sid": "AllowRedshiftManagement",
+          "Effect": "Allow",
+          "Action": "redshift:*",
+          "Resource": "*"
+        },
+        {
+          "Sid": "DenyProductionBucketDelete",
+          "Effect": "Deny",
+          "Action": ["s3:DeleteBucket"],
+          "Resource": "arn:aws:s3:::company-analytics-prod-*"
+        }
+      ]
+    }
+  ]
+}
