@@ -1,0 +1,89 @@
+services:
+  app:
+    image: idpartners.azurecr.io/identity-copilot-app:latest
+    ports:
+      - "${HOST_PORT:-8080}:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  api:
+    image: idpartners.azurecr.io/identity-copilot-api:latest
+    expose:
+      - "8080"
+    volumes:
+      - ${WORKSPACE_DIR:-./workspace}:/workspace
+      - ./config/default-config.yaml:/etc/agent/config.yaml:ro
+      - ${SESSIONS_DIR:-sessions}:/data/sessions
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - GATEWAY_API_KEY=${GATEWAY_API_KEY}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  neo4j:
+    image: neo4j:5-community
+    ports:
+      - "7688:7687"   # Bolt protocol (used by Go driver)
+      - "7475:7474"   # Browser UI (http://localhost:7474)
+    environment:
+      NEO4J_AUTH: neo4j/changeme
+      NEO4J_PLUGINS: '["n10s"]'
+    volumes:
+      - neo4j_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:7474 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  mcp-server:
+    image: idpartners.azurecr.io/idpartners-pingauthorize-mcp-server:latest
+    ports:
+      - "8090:8080"
+    depends_on:
+      neo4j:
+        condition: service_healthy
+    env_file:
+      - .env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      MCP_HTTP_PORT: "8080"
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USERNAME: neo4j
+      NEO4J_PASSWORD: changeme
+
+  ping-authorize-pap:
+    image: pingidentity/pingauthorizepap:latest
+    ports:
+      - "7443:1443"
+    environment:
+     - PING_EXTERNAL_BASE_URL=localhost:7443
+     - LICENSE_DIR=/config
+     - PING_IDENTITY_ACCEPT_EULA=YES
+     - PING_IDENTITY_DEVOPS_USER=pete@idpartners.com.au
+     - PING_IDENTITY_DEVOPS_KEY=28df41aa-4f0d-3c59-9a5d-03471b87a327
+     - TAIL_LOG_FILES=/logs/access.log
+     - DECISION_POINT_SHARED_SECRET=2FederateM0re
+     - PING_OPTIONS_FILE=/opt/server-profile/instance/myoptions.yml 
+     - KEYSTORE_FILE=/config/certs/pap.jks
+     - KEYSTORE_TYPE=JKS
+     - KEYSTORE_PIN_FILE=/config/certs/passwords.txt
+     - CERTIFICATE_NICKNAME=pap
+    #  - PING_CLIENT_ID=ac_client
+    #  - PING_OIDC_CONFIGURATION_ENDPOINT=https://localhost:9031/.well-known/openid-configuration
+    #  - PING_SCOPE=oidc email profile phone
+    #  - ADDITIONAL_SETUP_ARGS="--enableSelfGovernance"
+    #  - PING_OIDC_TLS_VALIDATION=NONE
+    volumes:
+      - ./pap:/config
+      - ./pap/server-profile:/opt/server-profile/instance
+      - ./certs:/config/certs
+ 
+volumes:
+  sessions:
+  neo4j_data:
+

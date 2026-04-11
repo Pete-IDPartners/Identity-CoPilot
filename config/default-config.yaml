@@ -1,0 +1,126 @@
+agent:
+  # Optional. Resolution order at startup:
+  #   1. provider.model  (below)
+  #   2. agent.model     (this field)
+  #   3. ANTHROPIC_MODEL  (environment variable)
+  #   4. Claude Code CLI built-in default
+  # Leave unset to drive the model entirely from env or proxy-side mapping.
+  model: "claude-sonnet-4-6"
+  system_prompt: |
+    You are an identity copilot. You help teams discover, document,
+    and implement identity and access management configurations.
+
+    You have access to files in the workspace, a shell for running commands,
+    and MCP servers for interacting with identity platforms.
+
+    You have a Workspace directory with the following structure:
+        /Workspace/Design/ Where you should store all generated design artects.
+        /Workspace/Discovery/ Where you should look to find raw sources for Discobot
+        /Workspace/Requirements/ Where you should store all generated requirements from Discobot
+        /Workspace/Snapshots/ Where you should store all PingAuthorize snapshots
+
+  max_tokens: 8192
+  max_thinking_tokens: 10000  # Set to 0 or remove to disable extended thinking
+
+provider:
+  # type: "anthropic" (default) | "bedrock" | "proxy"
+  #
+  #   anthropic : Anthropic hosted API. Requires ANTHROPIC_API_KEY in the
+  #               container environment.
+  #
+  #   proxy     : Anthropic-shaped proxy (e.g. LiteLLM fronting Bedrock).
+  #               Set base_url to the proxy endpoint. Still requires
+  #               ANTHROPIC_API_KEY (may be a proxy-issued key).
+  #
+  #   bedrock   : AWS Bedrock direct. Requires standard AWS credentials
+  #               (AWS_ACCESS_KEY_ID/SECRET, AWS_PROFILE, or an IAM role).
+  #               `model` below must be a Bedrock inference-profile ID such as
+  #               "us.anthropic.claude-opus-4-5-20250101-v1:0".
+  type: "anthropic"
+  # model: ""                # optional; overrides agent.model for this provider
+  # base_url: ""             # proxy only (e.g. https://litellm.internal/anthropic)
+  # aws_region: "us-east-1"  # bedrock only
+  # bedrock_base_url: ""     # bedrock only; for VPC endpoints / Bedrock proxies
+
+tools:
+  file_access:
+    enabled: true
+    root: "/workspace"
+    exclude: []
+
+  shell:
+    enabled: true
+    allowed_commands: []        # Empty = all commands allowed
+    timeout_seconds: 120
+
+  mcp_servers:
+    pingauthorize:
+      url: "http://mcp-server:8080/mcp"
+    # Additional servers:
+    # ping-idm:
+    #   url: "http://host.docker.internal:3002/mcp"
+
+workspace_acls:
+  groups:
+    design:
+      agents:
+        - pingauthorize-policy-creator
+        - pingauthorize-trust-framework-designer
+        - entitlements-ontology-designer
+      read: ["/Design", "/Requirements", "/Snapshots"]
+      write: ["/Design"]
+      tools: ["Read", "Write", "Edit", "Glob", "Grep", "mcp__*"]
+
+    analysis:
+      agents:
+        - pingauthorize-policy-explainer
+        - pingauthorize-policy-debugger
+        - pingauthorize-trust-framework-attribute-analyser
+        - knowledge-graph-explorer
+      read: ["/Design", "/Snapshots"]
+      write: []
+      tools: ["Read", "Glob", "Grep", "mcp__*"]
+
+    discovery:
+      agents:
+        - discobot
+      read: ["/Discovery"]
+      write: ["/Discovery", "/Requirements"]
+      tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+
+    test:
+      agents: []  # future test agents go here
+      read: ["/Requirements", "/Snapshots", "/Test"]
+      write: ["/Test"]
+      tools: ["Read", "Write", "Edit", "Glob", "Grep", "mcp__*"]
+
+subagents:
+  - name: "Policy Explainer"
+    id: "pingauthorize-policy-explainer"
+    version: "v1.0"
+  - name: "Policy Debugger"
+    id: "pingauthorize-policy-debugger"
+    version: "v1.0"
+  - name: "Policy Creator"
+    id: "pingauthorize-policy-creator"
+    version: "v1.0"
+  - name: "Trust Framework Designer"
+    id: "pingauthorize-trust-framework-designer"
+    version: "v1.0"
+  - name: "Trust Framework Analyser"
+    id: "pingauthorize-trust-framework-attribute-analyser"
+    version: "v1.0"
+  - name: "Ontology Designer"
+    id: "entitlements-ontology-designer"
+    version: "v1.0"
+  - name: "Knowledge Graph Explorer"
+    id: "knowledge-graph-explorer"
+    version: "v1.0"
+  - name: "Discobot"
+    id: "discobot"
+    version: "v1.0"
+
+
+session:
+  idle_timeout_minutes: 30
+  history_format: "jsonl"
