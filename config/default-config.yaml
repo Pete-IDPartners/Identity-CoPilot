@@ -54,13 +54,63 @@ tools:
     timeout_seconds: 120
 
   mcp_servers:
+    # Each entry describes one MCP server. The key (e.g. "pingauthorize")
+    # becomes the namespace prefix for all tools: mcp__<key>__<tool>.
+    #
+    # Supported fields:
+    #   transport       "http" (default) | "stdio"
+    #   enabled         true (default) | false — keep in config but deactivate
+    #   tags            free-form labels used by the UI / selection
+    #   tool_allowlist  glob patterns over bare tool names (default: all)
+    #   tool_denylist   glob patterns over bare tool names (default: none)
+    #   url             required for http transport
+    #   command/args    required for stdio transport
+    #   auth            credential indirection — see below
+    #
+    # Auth secrets are never inlined: use token_env/token_file or
+    # password_env/password_file. The read-only /api/config endpoint
+    # redacts all auth indirections before returning the config.
     pingauthorize:
-      url: "http://mcp-server:8080/mcp"
-    # Additional servers:
+      transport: "http"
+      url: "http://pingauthorize-mcp-server:8080/mcp"
+      tags: [builtin, pingauthorize]
+
+    pingfederate:
+      transport: "http"
+      url: "http://pingfederate-mcp-server:8080/mcp"
+      tags: [builtin, pingfederate]
+      # auth:
+      #   type: "bearer"
+      #   token_env: "PA_MCP_TOKEN"
+
+    # Additional examples — uncomment and customise as needed.
+    #
     # ping-idm:
+    #   transport: "http"
     #   url: "http://host.docker.internal:3002/mcp"
+    #   tags: [optional, idm]
+    #   tool_allowlist: ["list_*", "get_*"]   # read-only
+    #   auth:
+    #     type: "header"
+    #     header_name: "X-API-Key"
+    #     token_env: "IDM_MCP_KEY"
+    #
+    # filesystem:
+    #   transport: "stdio"
+    #   enabled: false
+    #   command: "uvx"
+    #   args: ["mcp-server-filesystem", "/workspace"]
+    #   tags: [optional, local]
 
 workspace_acls:
+  # Per-group access control. The mcp_servers field governs which MCP servers
+  # the agents in this group may invoke tools on:
+  #   mcp_servers: null         — inherit all enabled servers (default)
+  #   mcp_servers: ["*"]        — same as null
+  #   mcp_servers: [names]      — restrict to these servers only
+  #   mcp_servers: []           — deny all MCP access
+  # The legacy ``mcp__*`` wildcard in ``tools`` is rewritten at agent-load
+  # time into mcp__<server>__* globs for each allowed server.
   groups:
     design:
       agents:
@@ -70,6 +120,7 @@ workspace_acls:
       read: ["/Design", "/Requirements", "/Snapshots"]
       write: ["/Design"]
       tools: ["Read", "Write", "Edit", "Glob", "Grep", "mcp__*"]
+      mcp_servers: [pingauthorize]
 
     analysis:
       agents:
@@ -80,6 +131,7 @@ workspace_acls:
       read: ["/Design", "/Snapshots"]
       write: []
       tools: ["Read", "Glob", "Grep", "mcp__*"]
+      mcp_servers: [pingauthorize]
 
     discovery:
       agents:
@@ -87,12 +139,14 @@ workspace_acls:
       read: ["/Discovery"]
       write: ["/Discovery", "/Requirements"]
       tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
+      mcp_servers: []   # discovery agent does not use MCP tools
 
     test:
       agents: []  # future test agents go here
       read: ["/Requirements", "/Snapshots", "/Test"]
       write: ["/Test"]
       tools: ["Read", "Write", "Edit", "Glob", "Grep", "mcp__*"]
+      mcp_servers: [pingauthorize]
 
 subagents:
   - name: "Policy Explainer"

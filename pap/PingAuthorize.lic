@@ -1,0 +1,14 @@
+ID=00968686
+SCIMOnly=false
+PDPAPI=true
+Product=PingAuthorize
+Version=10.3
+EnforcementType=3
+Tier=Free
+IssueDate=2026-03-02
+ExpirationDate=2026-09-02
+GracePeriod=1
+DeploymentMethod=Docker
+Organization=ID Partners Pty Ltd
+SignCode=FF0F
+Signature=302C02146BF2A175B1B1EC1A2D122DAD9EB9201B6FE2B1E50214214B20629BBA11915CE28D8D4BD5352D88AE27DE

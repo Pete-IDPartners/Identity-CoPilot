@@ -39,7 +39,7 @@ services:
       retries: 5
       start_period: 30s
 
-  mcp-server:
+  pingauthorize-mcp-server:
     image: idpartners.azurecr.io/idpartners-pingauthorize-mcp-server:latest
     ports:
       - "8090:8080"
@@ -68,22 +68,46 @@ services:
      - PING_IDENTITY_DEVOPS_KEY=28df41aa-4f0d-3c59-9a5d-03471b87a327
      - TAIL_LOG_FILES=/logs/access.log
      - DECISION_POINT_SHARED_SECRET=2FederateM0re
-     - PING_OPTIONS_FILE=/opt/server-profile/instance/myoptions.yml 
-     - KEYSTORE_FILE=/config/certs/pap.jks
-     - KEYSTORE_TYPE=JKS
-     - KEYSTORE_PIN_FILE=/config/certs/passwords.txt
-     - CERTIFICATE_NICKNAME=pap
-    #  - PING_CLIENT_ID=ac_client
-    #  - PING_OIDC_CONFIGURATION_ENDPOINT=https://localhost:9031/.well-known/openid-configuration
-    #  - PING_SCOPE=oidc email profile phone
-    #  - ADDITIONAL_SETUP_ARGS="--enableSelfGovernance"
-    #  - PING_OIDC_TLS_VALIDATION=NONE
+   
     volumes:
       - ./pap:/config
       - ./pap/server-profile:/opt/server-profile/instance
       - ./certs:/config/certs
+
+  pingfederate:
+    image: docker.io/pingidentity/pingfederate:edge
+    container_name: pingfederate
+    tmpfs:
+      - /run/secrets
+    env_file:
+      - ./.pf.env
+    ports:
+      - "9999:9999"
+      - "9031:9031"
+    volumes:
+      - ./pf-out:/opt/out
+    healthcheck:
+      test: ["CMD", "liveness.sh"]
+      interval: 31s
+      timeout: 29s
+      start_period: 241s
+      retries: 7
  
+  pingfederate-mcp-server:
+    image: idpartners.azurecr.io/ping-federate-mcp-server:latest
+    container_name: pingfederate-mcp-server
+    environment:
+      PF_BASE_URL: https://pingfederate:9999/pf-admin-api/v1
+      PF_USERNAME: Administrator
+      PF_PASSWORD: 2FederateM0re
+      PF_INSECURE_TLS: "true"
+      MCP_HTTP_PORT: "8080"
+    ports:
+      - "8091:8080"
+    depends_on:
+      pingfederate:
+        condition: service_healthy
+
 volumes:
   sessions:
   neo4j_data:
-
