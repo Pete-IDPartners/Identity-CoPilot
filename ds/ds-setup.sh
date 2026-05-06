@@ -42,6 +42,8 @@ deploymentId=`./bin/dskeymgr create-deployment-id --deploymentIdPassword passwor
         --rootUserDn              uid=admin \
         --monitorUserDn           uid=monitor \
         --monitorUserPassword     password \
+        --profile                 idm-repo \
+        --set                     idm-repo/domain:forgerock.com \
         --acceptLicense
 
 ./bin/dsconfig --offline --no-prompt --batch <<END_OF_COMMAND_INPUT

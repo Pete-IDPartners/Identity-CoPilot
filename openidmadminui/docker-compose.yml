@@ -1,0 +1,22 @@
+services:
+  idm-admin-ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: idm-admin:latest
+    container_name: idm-admin-ui
+    ports:
+      - "8081:8080"
+    environment:
+      IDM_REST_URL: "/openidm"
+      IDM_UPLOAD_URL: "/upload"
+      IDM_EXPORT_URL: "/export"
+      MENUS_FILE: "menus.idm"
+      ROUTES_FILE: "routes.idm"
+      DEPLOYMENT_TYPE: "IDM"
+      ENABLE_WORKFORCE: "false"
+      AM_URL: ""
+      AM_ADMIN_URL: ""
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
