@@ -1,0 +1,638 @@
+{
+    "artifact": {
+        "groupId": "org.forgerock.openidm",
+        "artifactId": "openidm-zip",
+        "version": "8.1.0"
+    },
+    "copyrights": [
+        "Copyright 2011-2026 Ping Identity Corporation"
+    ],
+    "dependencies": {
+        "adobecm-connector-1.5.20.33": [
+            "Copyright 2017-2025 Ping Identity Corporation"
+        ],
+        "api-descriptor-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2015-2025 Ping Identity Corporation",
+            "Copyright 2016 ForgeRock AS"
+        ],
+        "audit-jdbc-8.1.0": [
+            "Copyright 2013-2025 Ping Identity Corporation"
+        ],
+        "audit-jms-8.1.0": [
+            "Copyright 2016-2026 Ping Identity Corporation"
+        ],
+        "chf-client-apache-async-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2015-2026 Ping Identity Corporation"
+        ],
+        "chf-client-apache-common-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2015-2025 Ping Identity Corporation"
+        ],
+        "chf-client-apache-sync-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2014-2025 Ping Identity Corporation",
+            "Copyright 2009 Sun Microsystems, Inc",
+            "Portions Copyright 2011-2026 Ping Identity Corporation",
+            "Portions Copyright 2010-2011 ApexIdentity Inc"
+        ],
+        "chf-http-core-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2012-2026 Ping Identity Corporation",
+            "Copyright 2009-2024 Sun Microsystems, Inc",
+            "Copyright 2010-2011 ApexIdentity Inc",
+            "Portions Copyright 2011-2026 Ping Identity Corporation",
+            "Portions Copyright 2010-2011 ApexIdentity Inc"
+        ],
+        "chf-http-servlet-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2012-2025 Ping Identity Corporation",
+            "Copyright 2010-2011 ApexIdentity Inc",
+            "Portions Copyright 2011-2025 Ping Identity Corporation"
+        ],
+        "chf-http-servlet5-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2012-2025 Ping Identity Corporation",
+            "Copyright 2010-2011 ApexIdentity Inc",
+            "Portions Copyright 2011-2025 Ping Identity Corporation"
+        ],
+        "chf-oauth2-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2014-2025 Ping Identity Corporation"
+        ],
+        "config-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2017-2025 Ping Identity Corporation"
+        ],
+        "connector-framework-1.5.20.33": [
+            "Copyright 2010-2025 Ping Identity Corporation",
+            "Copyright 2011-2013 Tirasa",
+            "Copyright 2012 ConnId",
+            "Copyright 2008-2009 Sun Microsystems, Inc",
+            "Portions Copyright 2010-2025 Ping Identity Corporation",
+            "Portions Copyright 2011-2013 ConnId"
+        ],
+        "connector-framework-internal-1.5.20.33": [
+            "Copyright 2010-2025 Ping Identity Corporation",
+            "Copyright 2013 ConnId",
+            "Copyright 2008-2009 Sun Microsystems, Inc",
+            "Portions Copyright 2010-2025 Ping Identity Corporation",
+            "Portions Copyright 2013-2014 Evolveum",
+            "Portions Copyright 2010-2014 Tirasa",
+            "Portions Copyright 2013 ConnId"
+        ],
+        "connector-framework-protobuf-1.5.20.33": [
+            "Copyright 2015-2025 Ping Identity Corporation"
+        ],
+        "connector-framework-rpc-1.5.20.33": [
+            "Copyright 2015-2026 Ping Identity Corporation"
+        ],
+        "connector-framework-server-1.5.20.33": [
+            "Copyright 2010-2026 Ping Identity Corporation",
+            "Copyright 2012-2015 Sonatype, Inc",
+            "Portions Copyright 2015-2025 Ping Identity Corporation"
+        ],
+        "csvfile-connector-1.5.20.33": [
+            "Copyright 2010-2025 Ping Identity Corporation",
+            "Portions Copyright 2011 Radovan Semancik",
+            "Portions Copyright 2011 Viliam Repan"
+        ],
+        "databasetable-connector-1.5.20.33": [
+            "Copyright 2011-2025 Ping Identity Corporation",
+            "Copyright 2008-2009 Sun Microsystems, Inc",
+            "Portions Copyright 2015-2025 Ping Identity Corporation",
+            "Portions Copyright 2013 Radovan Semancik, Evolveum"
+        ],
+        "default-8.1.0": [
+            "Copyright 2011-2026 Ping Identity Corporation",
+            "Portions Copyright 2011-2025 Ping Identity Corporation"
+        ],
+        "example-configurations-8.1.0": [
+            "Copyright 2013-2025 Ping Identity Corporation"
+        ],
+        "forgerock-audit-core-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2013-2026 Ping Identity Corporation",
+            "Copyright 2013 Cybernetica AS",
+            "Copyright 2006-2008 Sun Microsystems, Inc",
+            "Portions Copyright 2013-2025 Ping Identity Corporation"
+        ],
+        "forgerock-audit-handler-csv2-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2015-2025 Ping Identity Corporation"
+        ],
+        "forgerock-audit-handler-jms-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2016-2025 Ping Identity Corporation"
+        ],
+        "forgerock-audit-handler-json-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2016-2025 Ping Identity Corporation"
+        ],
+        "forgerock-audit-handler-json-stdout-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2018-2025 Ping Identity Corporation"
+        ],
+        "forgerock-audit-handler-syslog-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2015-2025 Ping Identity Corporation",
+            "Copyright 2013 Cybernetica AS",
+            "Portions Copyright 2014-2025 Ping Identity Corporation"
+        ],
+        "forgerock-audit-json-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2015-2025 Ping Identity Corporation"
+        ],
+        "forgerock-jaspi-iwa-module-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2013-2025 Ping Identity Corporation",
+            "Copyright 2005 Sun Microsystems, Inc",
+            "Copyright 2004 Mikael Grev, MiG InfoCom AB",
+            "Portions Copyright 2011-2025 Ping Identity Corporation"
+        ],
+        "forgerock-jaspi-jwt-session-module-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2013-2025 Ping Identity Corporation",
+            "Portions Copyright 2014-2025 Ping Identity Corporation"
+        ],
+        "forgerock-jaspi-openam-session-module-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2014-2025 Ping Identity Corporation"
+        ],
+        "forgerock-jaspi-runtime-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2013-2025 Ping Identity Corporation"
+        ],
+        "forgerock-selfservice-core-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2015-2025 Ping Identity Corporation"
+        ],
+        "forgerock-util-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2011-2026 Ping Identity Corporation",
+            "Copyright 2025 ForgeRock AS",
+            "Copyright 2014-2015 Stack overflow users",
+            "Copyright 2010-2011 ApexIdentity Inc",
+            "Portions Copyright 2011-2026 Ping Identity Corporation"
+        ],
+        "googleapps-connector-1.5.20.33": [
+            "Copyright 2014-2026 Ping Identity Corporation"
+        ],
+        "groovy-connector-1.5.20.33": [
+            "Copyright 2011-2025 Ping Identity Corporation"
+        ],
+        "historical-account-linking-8.1.0": [
+            "Copyright 2015-2025 Ping Identity Corporation"
+        ],
+        "icfl-over-slf4j-1.5.20.33": [
+            "Copyright 2010-2025 Ping Identity Corporation"
+        ],
+        "json-crypto-core-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2011-2025 Ping Identity Corporation"
+        ],
+        "json-resource-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2011-2025 Ping Identity Corporation"
+        ],
+        "json-resource-http-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2012-2025 Ping Identity Corporation"
+        ],
+        "json-schema-core-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2011-2025 Ping Identity Corporation"
+        ],
+        "json-web-token-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2011-2025 Ping Identity Corporation"
+        ],
+        "kerberos-connector-1.5.20.33": [
+            "Copyright 2016-2025 Ping Identity Corporation"
+        ],
+        "ldap-connector-1.5.20.31": [
+            "Copyright 2011-2025 Ping Identity Corporation",
+            "Copyright 2007-2023 Sun Microsystems, Inc",
+            "Portions Copyright 2013-2025 Ping Identity Corporation",
+            "Portions Copyright 2025 TriVir LLC Colton Parry",
+            "Portions Copyright 2013-2023 ForgeRock AS"
+        ],
+        "livesync-with-ad-8.1.0": [
+            "Copyright 2011-2025 Ping Identity Corporation"
+        ],
+        "logback-classic-8.1.0": [
+            "Copyright 2025 Ping Identity Corporation"
+        ],
+        "marketo-connector-1.5.20.33": [
+            "Copyright 2016-2025 Ping Identity Corporation"
+        ],
+        "mongodb-connector-1.5.20.33": [
+            "Copyright 2017-2025 Ping Identity Corporation"
+        ],
+        "monitoring-api-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2018-2025 Ping Identity Corporation",
+            "Copyright 2017 Pivotal Software, Inc",
+            "Portions Copyright 2018-2025 Ping Identity Corporation"
+        ],
+        "monitoring-dropwizard-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2018-2025 Ping Identity Corporation",
+            "Copyright 2017 Pivotal Software, Inc",
+            "Portions Copyright 2018-2025 Ping Identity Corporation"
+        ],
+        "monitoring-http-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2017-2025 Ping Identity Corporation",
+            "Copyright 2016-2018 Prometheus contributors",
+            "Portions Copyright 2018-2025 Ping Identity Corporation"
+        ],
+        "monitoring-json-resource-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2017-2025 Ping Identity Corporation"
+        ],
+        "monitoring-metrics-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2024-2025 Ping Identity Corporation",
+            "Copyright 2013-2017 Dropwizard contributors",
+            "Portions Copyright 2018-2025 Ping Identity Corporation"
+        ],
+        "msgraphapi-connector-1.5.20.33": [
+            "Copyright 2020-2025 Ping Identity Corporation"
+        ],
+        "multiple-account-linking-8.1.0": [
+            "Copyright 2015-2025 Ping Identity Corporation"
+        ],
+        "multiple-passwords-8.1.0": [
+            "Copyright 2015-2025 Ping Identity Corporation"
+        ],
+        "opendj-core-8.1.0-20260313153942-f42582904df0398f1f90461b1fad0298e06240cb": [
+            "Copyright 2011-2026 Ping Identity Corporation",
+            "Copyright 2024-2025 ForgeRock AS",
+            "Copyright 2016 present, RxJava Contributors",
+            "Copyright 2013-2014 Manuel Gaupp",
+            "Copyright 2006-2011 Sun Microsystems, Inc",
+            "Portions Copyright 2011-2026 Ping Identity Corporation",
+            "Portions Copyright 2016 Matthew Stevenson",
+            "Portions Copyright 2014 Calendar",
+            "Portions Copyright 2012-2014 Manuel Gaupp",
+            "Portions Copyright 2009 D. J. Hagberg, Millibits Consulting, Inc"
+        ],
+        "opendj-json-schema-8.1.0-20260313153942-f42582904df0398f1f90461b1fad0298e06240cb": [
+            "Copyright 2011-2026 Ping Identity Corporation"
+        ],
+        "opendj-opentelemetry-8.1.0-20260313153942-f42582904df0398f1f90461b1fad0298e06240cb": [
+            "Copyright 2024-2025 Ping Identity Corporation",
+            "Copyright 2006-2008 Sun Microsystems, Inc",
+            "Portions Copyright 2017-2025 Ping Identity Corporation"
+        ],
+        "opendj-rest2ldap-8.1.0-20260313153942-f42582904df0398f1f90461b1fad0298e06240cb": [
+            "Copyright 2012-2026 Ping Identity Corporation"
+        ],
+        "openidm-api-servlet-8.1.0": [
+            "Copyright 2013-2025 Ping Identity Corporation"
+        ],
+        "openidm-application-8.1.0": [
+            "Copyright 2024-2025 Ping Identity Corporation"
+        ],
+        "openidm-audit-8.1.0": [
+            "Copyright 2011-2025 Ping Identity Corporation"
+        ],
+        "openidm-authnfilter-8.1.0": [
+            "Copyright 2011-2026 Ping Identity Corporation"
+        ],
+        "openidm-authz-8.1.0": [
+            "Copyright 2018-2025 Ping Identity Corporation"
+        ],
+        "openidm-cluster-8.1.0": [
+            "Copyright 2012-2026 Ping Identity Corporation"
+        ],
+        "openidm-config-8.1.0": [
+            "Copyright 2011-2026 Ping Identity Corporation",
+            "Portions Copyright 2012-2025 Ping Identity Corporation"
+        ],
+        "openidm-crypto-8.1.0": [
+            "Copyright 2011-2025 Ping Identity Corporation"
+        ],
+        "openidm-customendpoint-8.1.0": [
+            "Copyright 2012-2025 Ping Identity Corporation"
+        ],
+        "openidm-datasource-8.1.0": [
+            "Copyright 2011-2026 Ping Identity Corporation"
+        ],
+        "openidm-enhanced-config-8.1.0": [
+            "Copyright 2011-2025 Ping Identity Corporation"
+        ],
+        "openidm-external-email-8.1.0": [
+            "Copyright 2011-2026 Ping Identity Corporation"
+        ],
+        "openidm-external-idm-8.1.0": [
+            "Copyright 2013-2026 Ping Identity Corporation"
+        ],
+        "openidm-external-rest-8.1.0": [
+            "Copyright 2011-2025 Ping Identity Corporation"
+        ],
+        "openidm-feature-8.1.0": [
+            "Copyright 2022-2025 Ping Identity Corporation"
+        ],
+        "openidm-file-8.1.0": [
+            "Copyright 2018-2025 Ping Identity Corporation"
+        ],
+        "openidm-file-handler-filesystem-8.1.0": [
+            "Copyright 2018-2025 Ping Identity Corporation"
+        ],
+        "openidm-file-handler-repo-8.1.0": [
+            "Copyright 2018-2025 Ping Identity Corporation"
+        ],
+        "openidm-http-client-8.1.0": [
+            "Copyright 2018-2026 Ping Identity Corporation"
+        ],
+        "openidm-import-8.1.0": [
+            "Copyright 2019-2026 Ping Identity Corporation"
+        ],
+        "openidm-infoservice-8.1.0": [
+            "Copyright 2012-2025 Ping Identity Corporation"
+        ],
+        "openidm-internal-8.1.0": [
+            "Copyright 2015-2025 Ping Identity Corporation"
+        ],
+        "openidm-jetty-config-8.1.0": [
+            "Copyright 2011-2026 Ping Identity Corporation"
+        ],
+        "openidm-jetty-icf-websocket-8.1.0": [
+            "Copyright 2010-2026 Ping Identity Corporation"
+        ],
+        "openidm-json-store-8.1.0": [
+            "Copyright 2017-2025 Ping Identity Corporation"
+        ],
+        "openidm-launcher-8.1.0": [
+            "Copyright 2012-2026 Ping Identity Corporation"
+        ],
+        "openidm-lock-8.1.0": [
+            "Copyright 2018-2025 Ping Identity Corporation"
+        ],
+        "openidm-managed-8.1.0": [
+            "Copyright 2011-2026 Ping Identity Corporation"
+        ],
+        "openidm-messaging-8.1.0": [
+            "Copyright 2016-2026 Ping Identity Corporation"
+        ],
+        "openidm-metrics-8.1.0": [
+            "Copyright 2017-2025 Ping Identity Corporation"
+        ],
+        "openidm-notification-8.1.0": [
+            "Copyright 2018-2025 Ping Identity Corporation"
+        ],
+        "openidm-opentelemetry-8.1.0": [
+            "Copyright 2017-2025 Ping Identity Corporation"
+        ],
+        "openidm-policy-8.1.0": [
+            "Copyright 2012-2025 Ping Identity Corporation"
+        ],
+        "openidm-project-8.1.0": [
+            "Copyright 2025-2026 ForgeRock AS",
+            "Copyright 2010-2026 Ping Identity Corporation",
+            "Copyright 2015 by original authors",
+            "Copyright 1999-2012 The Apache Software Foundation",
+            "Copyright 2005-2010 Sun Microsystems, Inc",
+            "Portions Copyright 2010-2026 Ping Identity Corporation"
+        ],
+        "openidm-provisioner-8.1.0": [
+            "Copyright 2011-2025 Ping Identity Corporation"
+        ],
+        "openidm-provisioner-openicf-8.1.0": [
+            "Copyright 2010-2026 Ping Identity Corporation"
+        ],
+        "openidm-quartz-fragment-8.1.0": [
+            "Copyright 2011-2026 Ping Identity Corporation",
+            "Portions Copyright 2018-2026 Ping Identity Corporation"
+        ],
+        "openidm-relationship-8.1.0": [
+            "Copyright 2011-2026 Ping Identity Corporation"
+        ],
+        "openidm-repo-8.1.0": [
+            "Copyright 2011-2026 Ping Identity Corporation"
+        ],
+        "openidm-repo-init-8.1.0": [
+            "Copyright 2018-2025 Ping Identity Corporation"
+        ],
+        "openidm-repo-jdbc-8.1.0": [
+            "Copyright 2011-2026 Ping Identity Corporation"
+        ],
+        "openidm-repo-opendj-8.1.0": [
+            "Copyright 2017-2026 Ping Identity Corporation"
+        ],
+        "openidm-reporting-8.1.0": [
+            "Copyright 2011-2025 Ping Identity Corporation"
+        ],
+        "openidm-router-8.1.0": [
+            "Copyright 2011-2025 Ping Identity Corporation"
+        ],
+        "openidm-router-api-8.1.0": [
+            "Copyright 2013-2025 Ping Identity Corporation"
+        ],
+        "openidm-router-filter-8.1.0": [
+            "Copyright 2013-2025 Ping Identity Corporation"
+        ],
+        "openidm-runtime-8.1.0": [
+            "Copyright 2011-2026 Ping Identity Corporation",
+            "Copyright 1999-2012 The Apache Software Foundation"
+        ],
+        "openidm-scheduler-8.1.0": [
+            "Copyright 2011-2026 Ping Identity Corporation"
+        ],
+        "openidm-schema-8.1.0": [
+            "Copyright 2015-2025 Ping Identity Corporation"
+        ],
+        "openidm-scr-starter-8.1.0": [
+            "Copyright 2021-2025 Ping Identity Corporation"
+        ],
+        "openidm-script-8.1.0": [
+            "Copyright 2012-2026 Ping Identity Corporation"
+        ],
+        "openidm-script-common-8.1.0": [
+            "Copyright 2011-2025 Ping Identity Corporation",
+            "Copyright 2005 Sun Microsystems, Inc",
+            "Portions Copyright 2012-2019 Ping Identity Corporation"
+        ],
+        "openidm-script-groovy-8.1.0": [
+            "Copyright 2012-2025 Ping Identity Corporation",
+            "Copyright 2006 Sun Microsystems, Inc",
+            "Portions Copyright 2012-2025 Ping Identity Corporation"
+        ],
+        "openidm-script-javascript-8.1.0": [
+            "Copyright 2012-2025 Ping Identity Corporation",
+            "Copyright 2006 Sun Microsystems, Inc",
+            "Portions Copyright 2012-2025 Ping Identity Corporation"
+        ],
+        "openidm-script-javascript-lib-8.1.0": [
+            "Copyright 2019-2025 Ping Identity Corporation"
+        ],
+        "openidm-secrets-8.1.0": [
+            "Copyright 2018-2025 Ping Identity Corporation"
+        ],
+        "openidm-selfservice-8.1.0": [
+            "Copyright 2012-2025 Ping Identity Corporation"
+        ],
+        "openidm-servlet-8.1.0": [
+            "Copyright 2011-2025 Ping Identity Corporation",
+            "Portions Copyright 2013-2025 Ping Identity Corporation"
+        ],
+        "openidm-servlet-registrator-8.1.0": [
+            "Copyright 2011-2026 Ping Identity Corporation"
+        ],
+        "openidm-shell-8.1.0": [
+            "Copyright 2011-2025 Ping Identity Corporation",
+            "Portions Copyright 2011-2025 Ping Identity Corporation"
+        ],
+        "openidm-sync-8.1.0": [
+            "Copyright 2011-2026 Ping Identity Corporation"
+        ],
+        "openidm-system-8.1.0": [
+            "Copyright 2011-2026 Ping Identity Corporation",
+            "Copyright 2006-2010 Sun Microsystems, Inc",
+            "Portions Copyright 2010-2024 Ping Identity Corporation"
+        ],
+        "openidm-util-8.1.0": [
+            "Copyright 2011-2026 Ping Identity Corporation",
+            "Copyright 2008-2009 Sun Microsystems, Inc",
+            "Portions Copyright 2013-2025 Ping Identity Corporation"
+        ],
+        "openidm-workflow-activiti-8.1.0": [
+            "Copyright 2011-2026 Ping Identity Corporation",
+            "Portions Copyright 2020-2025 Ping Identity Corporation"
+        ],
+        "opentelemetry-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2024-2026 Ping Identity Corporation"
+        ],
+        "opentelemetry-api-8.1.0": [
+            "Copyright 2024-2025 Ping Identity Corporation"
+        ],
+        "opentelemetry-api-incubator-8.1.0": [
+            "Copyright 2024-2025 Ping Identity Corporation"
+        ],
+        "opentelemetry-context-8.1.0": [
+            "Copyright 2024-2025 Ping Identity Corporation"
+        ],
+        "opentelemetry-exporter-common-8.1.0": [
+            "Copyright 2024-2025 Ping Identity Corporation"
+        ],
+        "opentelemetry-exporter-otlp-8.1.0": [
+            "Copyright 2024-2025 Ping Identity Corporation"
+        ],
+        "opentelemetry-exporter-otlp-common-8.1.0": [
+            "Copyright 2024-2025 Ping Identity Corporation"
+        ],
+        "opentelemetry-exporter-sender-jdk-8.1.0": [
+            "Copyright 2024-2025 Ping Identity Corporation"
+        ],
+        "opentelemetry-instrumentation-api-8.1.0": [
+            "Copyright 2025 Ping Identity Corporation"
+        ],
+        "opentelemetry-logback-appender-1.0-8.1.0": [
+            "Copyright 2025 Ping Identity Corporation"
+        ],
+        "opentelemetry-sdk-8.1.0": [
+            "Copyright 2024-2025 Ping Identity Corporation"
+        ],
+        "opentelemetry-sdk-common-8.1.0": [
+            "Copyright 2024-2025 Ping Identity Corporation"
+        ],
+        "opentelemetry-sdk-extension-autoconfigure-8.1.0": [
+            "Copyright 2024-2025 Ping Identity Corporation"
+        ],
+        "opentelemetry-sdk-extension-autoconfigure-spi-8.1.0": [
+            "Copyright 2024-2025 Ping Identity Corporation"
+        ],
+        "opentelemetry-sdk-logs-8.1.0": [
+            "Copyright 2024-2025 Ping Identity Corporation"
+        ],
+        "opentelemetry-sdk-metrics-8.1.0": [
+            "Copyright 2024-2025 Ping Identity Corporation"
+        ],
+        "opentelemetry-sdk-trace-8.1.0": [
+            "Copyright 2024-2025 Ping Identity Corporation"
+        ],
+        "opentelemetry-semconv-8.1.0": [
+            "Copyright 2024-2025 Ping Identity Corporation"
+        ],
+        "opentelemetry-semconv-incubating-8.1.0": [
+            "Copyright 2024-2025 Ping Identity Corporation"
+        ],
+        "provisioners-8.1.0": [
+            "Copyright 2014-2025 Ping Identity Corporation"
+        ],
+        "provisioning-with-roles-8.1.0": [
+            "Copyright 2015-2025 Ping Identity Corporation"
+        ],
+        "provisioning-with-workflow-8.1.0": [
+            "Copyright 2011-2026 Ping Identity Corporation"
+        ],
+        "repo-config-8.1.0": [
+            "Copyright 2016-2025 Ping Identity Corporation"
+        ],
+        "salesforce-connector-1.5.20.33": [
+            "Copyright 2014-2025 Ping Identity Corporation"
+        ],
+        "scim-connector-1.5.20.33": [
+            "Copyright 2017-2026 Ping Identity Corporation",
+            "Portions Copyright 2019 Agile Digital Engineering Pty Ltd"
+        ],
+        "scripted-jms-subscriber-8.1.0": [
+            "Copyright 2016-2025 Ping Identity Corporation"
+        ],
+        "scripted-powershell-with-ad-8.1.0": [
+            "Copyright 2014-2025 Ping Identity Corporation"
+        ],
+        "scripted-rest-with-dj-8.1.0": [
+            "Copyright 2014-2025 Ping Identity Corporation"
+        ],
+        "scripted-sql-with-mysql-8.1.0": [
+            "Copyright 2010-2025 Ping Identity Corporation"
+        ],
+        "scriptedrest-connector-1.5.20.33": [
+            "Copyright 2013-2025 Ping Identity Corporation"
+        ],
+        "scriptedsql-connector-1.5.20.33": [
+            "Copyright 2010-2025 Ping Identity Corporation"
+        ],
+        "secrets-api-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2017-2025 Ping Identity Corporation"
+        ],
+        "secrets-backend-keystore-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2017-2025 Ping Identity Corporation"
+        ],
+        "secrets-backend-oauth2-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2019-2025 Ping Identity Corporation"
+        ],
+        "secrets-backend-propertyresolver-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2018-2025 Ping Identity Corporation"
+        ],
+        "secrets-credentials-json-mapper-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2011-2025 Ping Identity Corporation"
+        ],
+        "security-27.1.0-20260306133242-984346d9c07513c0e2f566c5ee3af86a556d42ba": [
+            "Copyright 2013-2025 Ping Identity Corporation"
+        ],
+        "servicenow-connector-1.5.20.33": [
+            "Copyright 2018-2025 Ping Identity Corporation"
+        ],
+        "slf4j-api-8.1.0": [
+            "Copyright 2024-2025 Ping Identity Corporation"
+        ],
+        "ssh-connector-1.5.20.33": [
+            "Copyright 2015-2025 Ping Identity Corporation"
+        ],
+        "sync-asynchronous-8.1.0": [
+            "Copyright 2014-2026 Ping Identity Corporation"
+        ],
+        "sync-two-external-resources-8.1.0": [
+            "Copyright 2011-2025 Ping Identity Corporation"
+        ],
+        "sync-with-azuread-8.1.0": [
+            "Copyright 2021-2025 Ping Identity Corporation"
+        ],
+        "sync-with-csv-8.1.0": [
+            "Copyright 2014-2025 Ping Identity Corporation"
+        ],
+        "sync-with-google-8.1.0": [
+            "Copyright 2014-2025 Ping Identity Corporation"
+        ],
+        "sync-with-hubspot-8.1.0": [
+            "Copyright 2018-2025 Ping Identity Corporation"
+        ],
+        "sync-with-kerberos-8.1.0": [
+            "Copyright 2016-2025 Ping Identity Corporation"
+        ],
+        "sync-with-ldap-8.1.0": [
+            "Copyright 2014-2025 Ping Identity Corporation"
+        ],
+        "sync-with-ldap-bidirectional-8.1.0": [
+            "Copyright 2014-2025 Ping Identity Corporation"
+        ],
+        "sync-with-ldap-group-membership-8.1.0": [
+            "Copyright 2014-2025 Ping Identity Corporation"
+        ],
+        "sync-with-ldap-groups-8.1.0": [
+            "Copyright 2014-2025 Ping Identity Corporation"
+        ],
+        "sync-with-mongodb-8.1.0": [
+            "Copyright 2018-2025 Ping Identity Corporation"
+        ],
+        "sync-with-salesforce-8.1.0": [
+            "Copyright 2014-2025 Ping Identity Corporation"
+        ],
+        "sync-with-scim-8.1.0": [
+            "Copyright 2018-2025 Ping Identity Corporation"
+        ]
+    }
+}

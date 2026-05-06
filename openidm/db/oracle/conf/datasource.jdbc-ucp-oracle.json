@@ -1,0 +1,15 @@
+{
+    "databaseName" : "openidm",
+    "jsonDataSource" : {
+        "class" : "oracle.ucp.jdbc.PoolDataSourceImpl",
+        "settings" : {
+            "connectionFactoryClassName" : "oracle.jdbc.pool.OracleDataSource",
+            "url" : "jdbc:oracle:thin:@//&{openidm.repo.host}:&{openidm.repo.port}/DEFAULTCATALOG",
+            "user" : "openidm",
+            "password" : "openidm",
+            "connectionWaitTimeout" : 30,
+            "minPoolSize" : 20,
+            "maxPoolSize" : 50
+        }
+    }
+}

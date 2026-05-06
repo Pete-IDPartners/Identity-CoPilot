@@ -108,6 +108,35 @@ services:
       pingfederate:
         condition: service_healthy
 
+
+  ping-idm:
+    build:
+      context: ./openidm
+      dockerfile: bin/Custom.Dockerfile
+    container_name: ping-idm
+    ports:
+      - "8081:8080"
+    environment:
+      - PING_IDM_BASE_URL=http://ping-idm:8080
+      - PING_IDM_USERNAME=openidm-admin
+      - PING_IDM_PASSWORD=openidm-admin
+
+  ping-ds:
+    build:
+      context: ./ds/
+      dockerfile: Dockerfile
+    container_name: ping-ds
+    ports:
+      - "31389:31389"
+      - "31636:31636"
+      - "34444:34444"
+    environment:
+      - POD_NAME=ds-idrepo-0
+      - DS_UID_ADMIN_PASSWORD=str0ngAdm1nPa55word
+      - DS_UID_MONITOR_PASSWORD=str0ngAdm1nPa55word
+    entrypoint: ["bash", "/opt/opendj/run.sh"]
+
+
 volumes:
   sessions:
   neo4j_data:

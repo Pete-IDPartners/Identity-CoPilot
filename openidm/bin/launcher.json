@@ -1,0 +1,68 @@
+{
+    "bundle" : {
+        "containers" : [
+            {
+                "location" : "bundle",
+                "includes" : [
+                    "*.jar"
+                ],
+                "start-level" : 1,
+                "action" : "install"
+            },
+            {
+                "location" : "bundle",
+                "includes" : [
+                    "**/org.apache.aries.spifly.dynamic.bundle*.jar",
+                    "**/asm-*.jar",
+                    "**/slf4j-*.jar",
+                    "**/logback-*.jar"
+                ],
+                "start-level" : 2,
+                "action" : "start"
+            },
+            {
+                "location" : "bundle",
+                "includes" : [
+                    "**/openidm-system-*.jar",
+                    "**/org.apache.felix.log*.jar"
+                ],
+                "start-level" : 3,
+                "action" : "start"
+            },
+            {
+                "location" : "bundle",
+                "includes" : [
+                    "**/openidm-infoservice-*.jar",
+                    "**/openidm-datasource*.jar",
+                    "**/openidm-scr-starter-*.jar"
+                ],
+                "start-level" : 4,
+                "action" : "start"
+            },
+            {
+                "location" : "bundle",
+                "includes" : [
+                    "*.jar"
+                ],
+                "excludes" : [
+                    "**/org.apache.felix.scr-*.jar",
+                    "**/openidm-scheduler-*.jar"
+                ]
+            },
+            {
+                "location" : "bundle",
+                "includes" : [
+                    "**/openidm-scheduler-*.jar"
+                ],
+                "start-level" : 11,
+                "action" : "start"
+            }
+        ],
+        "default" : {
+            "start-level" : 10,
+            "action" : "start"
+        }
+    },
+    "config.properties" : "conf/config.properties",
+    "system.properties" : "conf/system.properties"
+}

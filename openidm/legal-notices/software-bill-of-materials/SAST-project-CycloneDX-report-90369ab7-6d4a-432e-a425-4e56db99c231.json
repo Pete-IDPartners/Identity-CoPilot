@@ -1,0 +1,32 @@
+{
+  "bomFormat" : "CycloneDX",
+  "specVersion" : "1.4",
+  "serialNumber" : "urn:uuid:d08759db-2c9d-43c4-96e6-fe6a2d2fbc2f",
+  "version" : 1,
+  "metadata" : {
+    "timestamp" : "2026-03-26T23:28:55Z",
+    "tools" : [ {
+      "vendor" : "Mend.io",
+      "name" : "CycloneDX report generator",
+      "version" : "1.1.0"
+    } ],
+    "authors" : [ {
+      "name" : "Organization: ForgeRock"
+    }, {
+      "name" : "Person: ci (ci@pingidentity.com)"
+    } ],
+    "component" : {
+      "type" : "application",
+      "bom-ref" : "96f1bf5d-6387-4a35-ae8b-84335206b4b2",
+      "name" : "SAST"
+    },
+    "properties" : [ {
+      "name" : "reportName",
+      "value" : "Product SBOM Report"
+    } ]
+  },
+  "dependencies" : [ {
+    "ref" : "96f1bf5d-6387-4a35-ae8b-84335206b4b2",
+    "dependsOn" : [ ]
+  } ]
+}

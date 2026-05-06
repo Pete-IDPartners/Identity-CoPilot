@@ -1,0 +1,4 @@
+*.sh text eol=lf
+ds/runtime-scripts/** text eol=lf
+ds/docker-entrypoint.sh text eol=lf
+ds/run.sh text eol=lf

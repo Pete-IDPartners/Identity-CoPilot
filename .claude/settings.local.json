@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xxd)",
+      "Bash(chmod +x certs/ds/generate.sh)",
+      "Bash(docker run *)",
+      "Bash(pwd -W)",
+      "Bash(MSYS_NO_PATHCONV=1 docker run --rm -v \"$\\(pwd -W\\)/certs/ds:/in\" alpine/openssl x509 -in /in/cert.pem -noout -text)",
+      "Bash(MSYS_NO_PATHCONV=1 docker run --rm -v \"$\\(pwd -W\\)/ds/certs:/in\" alpine/openssl rsa -in /in/master-key -noout -check)"
+    ]
+  }
+}
