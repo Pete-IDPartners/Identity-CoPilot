@@ -7,4 +7,4 @@ certs/ds/cert.pem
 certs/ds/key.pem
 ds/certs/
 openidm/certs/
-.env
+
