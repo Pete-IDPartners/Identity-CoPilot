@@ -1,0 +1,6 @@
+/*!
+ * Copyright 2019 ForgeRock AS. All Rights Reserved
+ *  Use of this code requires a commercial software license with ForgeRock AS. or with one of its affiliates. All use shall be exclusively subject to such license between the licensee and ForgeRock AS.
+ */
+"use strict";(self["webpackChunk_forgerock_platform_admin"]=self["webpackChunk_forgerock_platform_admin"]||[]).push([[8150],{78369:function(e,a,n){n.r(a),n.d(a,{default:function(){return u}});var o=n(23577),t=n(58199),c=n(36287),i=n(7259),l={__name:"ViolationEdit",setup:function(e){var a=(0,o.ref)("/compliance/violation"),n=(0,o.ref)(i.Z.global.t("governance.compliance.title")),l=(0,c.yj)().params.policyId;return l&&(a.value="/compliance/policy/".concat(l,"/violation"),n.value=i.Z.global.t("governance.compliance.policies.edit.title")),function(e,c){return(0,o.openBlock)(),(0,o.createBlock)((0,o.unref)(t.Z),{"is-admin":"","breadcrumb-path":a.value,"breadcrumb-title":n.value,onViewConflicts:function(){}},null,8,["breadcrumb-path","breadcrumb-title"])}}};const r=l;var u=r}}]);
+//# sourceMappingURL=8150-legacy.874ef00a.js.map

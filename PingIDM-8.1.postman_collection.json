@@ -1,0 +1,3378 @@
+{
+	"info": {
+		"_postman_id": "a1b2c3d4-0001-4001-8001-000000000001",
+		"name": "PingIDM 8.1 REST API",
+		"description": "Postman collection for the PingIDM (OpenIDM) 8.1 REST API.\n\nBased on https://docs.pingidentity.com/pingidm/8.1/rest-api-reference/endpoints/.\n\nCurrently populated:\n- Server configuration\n- Managed users\n\nUse the collection variables `baseUrl`, `username`, `password`, and `apiVersion` to point at your IDM instance. Authentication is via the standard `X-OpenIDM-Username` / `X-OpenIDM-Password` headers; switch the collection-level Authorization to Basic if you prefer.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Server Configuration",
+			"description": "IDM stores configuration objects in the repository under the context path `/openidm/config`. Single-instance objects are accessed via `/openidm/config/{object-name}`; multi-instance objects use `/openidm/config/{object-name}/{instance-name}`.\n\nSource: https://docs.pingidentity.com/pingidm/8.1/rest-api-reference/endpoints/rest-server-config.html",
+			"item": [
+				{
+					"name": "List all configuration objects",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/config",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "config" ]
+						},
+						"description": "Lists all configuration objects available in the repository."
+					}
+				},
+				{
+					"name": "Get access configuration",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/config/access",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "config", "access" ]
+						},
+						"description": "Retrieves the current access (authorization) configuration."
+					}
+				},
+				{
+					"name": "Get audit configuration",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/config/audit",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "config", "audit" ]
+						},
+						"description": "Retrieves the current audit configuration."
+					}
+				},
+				{
+					"name": "Get sync configuration",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/config/sync",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "config", "sync" ]
+						},
+						"description": "Retrieves the synchronization mappings configuration. Matches the canonical curl example from the docs."
+					}
+				},
+				{
+					"name": "Get connector configuration (provisioner.openicf)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/config/provisioner.openicf/{{provisionerName}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "config", "provisioner.openicf", "{{provisionerName}}" ],
+							"variable": [
+								{ "key": "provisionerName", "value": "ldap", "description": "The name of the connector instance, e.g. `ldap`, `csvfile`." }
+							]
+						},
+						"description": "Retrieves the configuration of a specific OpenICF connector instance."
+					}
+				},
+				{
+					"name": "Query configuration objects (queryFilter)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/config?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "config" ],
+							"query": [
+								{ "key": "_queryFilter", "value": "true", "description": "Custom predefined queries are not supported for configuration. Use `true` or a property-based filter." }
+							]
+						},
+						"description": "Queries the configuration object collection. Note: custom predefined queries cannot be created against the config endpoint."
+					}
+				},
+				{
+					"name": "Replace router configuration (PUT)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"filters\": [\n    {\n      \"pattern\": \"^managed/user.*\",\n      \"methods\": [\"create\", \"update\", \"patch\"],\n      \"onRequest\": {\n        \"type\": \"text/javascript\",\n        \"file\": \"router-authz.js\"\n      }\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/config/router",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "config", "router" ]
+						},
+						"description": "Replaces the router configuration object with the supplied JSON. Body is illustrative — adjust to match your environment."
+					}
+				},
+				{
+					"name": "Patch configuration object",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "[\n  {\n    \"operation\": \"replace\",\n    \"field\": \"/some/field\",\n    \"value\": \"new-value\"\n  }\n]"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/config/{{configObject}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "config", "{{configObject}}" ],
+							"variable": [
+								{ "key": "configObject", "value": "audit", "description": "The configuration object name to patch (e.g. `audit`, `router`, `sync`)." }
+							]
+						},
+						"description": "Updates fields on a configuration object using JSON Patch operations."
+					}
+				},
+				{
+					"name": "Delete configuration object",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/config/{{configObject}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "config", "{{configObject}}" ],
+							"variable": [
+								{ "key": "configObject", "value": "provisioner.openicf/ldap", "description": "Object to remove. Multi-instance objects use `name/instance` form." }
+							]
+						},
+						"description": "Removes the specified configuration object."
+					}
+				}
+			]
+		},
+		{
+			"name": "Managed Users",
+			"description": "Managed user objects stored in the IDM repository, accessed under `/openidm/managed/user`.\n\nSource: https://docs.pingidentity.com/pingidm/8.1/rest-api-reference/endpoints/rest-managed-users.html",
+			"item": [
+				{
+					"name": "List all user IDs",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/managed/user?_queryFilter=true&_fields=_id",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "managed", "user" ],
+							"query": [
+								{ "key": "_queryFilter", "value": "true" },
+								{ "key": "_fields", "value": "_id" }
+							]
+						},
+						"description": "Lists the `_id` of every managed user in the repository."
+					}
+				},
+				{
+					"name": "List all users (full records)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/managed/user?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "managed", "user" ],
+							"query": [
+								{ "key": "_queryFilter", "value": "true" }
+							]
+						},
+						"description": "Returns the full record for every managed user."
+					}
+				},
+				{
+					"name": "Query users by filter",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/managed/user?_queryFilter=userName eq \"bjensen\"",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "managed", "user" ],
+							"query": [
+								{ "key": "_queryFilter", "value": "userName eq \"bjensen\"", "description": "CREST query filter, e.g. `givenName co \"a\"`, `mail sw \"b\"`, `sn eq \"Jensen\"`." }
+							]
+						},
+						"description": "Queries managed users using a CREST query filter expression."
+					}
+				},
+				{
+					"name": "Get user by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/managed/user/{{userId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "managed", "user", "{{userId}}" ],
+							"variable": [
+								{ "key": "userId", "value": "", "description": "The `_id` of the managed user." }
+							]
+						},
+						"description": "Retrieves a specific user as JSON."
+					}
+				},
+				{
+					"name": "Create user (POST action=create)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userName\": \"bjensen\",\n  \"sn\": \"Jensen\",\n  \"givenName\": \"Barbara\",\n  \"mail\": \"bjensen@example.com\",\n  \"telephoneNumber\": \"555-1234\",\n  \"password\": \"Passw0rd\",\n  \"description\": \"Created via REST\",\n  \"accountStatus\": \"active\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/managed/user?_action=create",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "managed", "user" ],
+							"query": [
+								{ "key": "_action", "value": "create" }
+							]
+						},
+						"description": "Creates a new managed user. The server assigns the `_id`."
+					}
+				},
+				{
+					"name": "Create or replace user (PUT)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" },
+							{ "key": "If-None-Match", "value": "*", "description": "Use `*` to require creation only; omit (or use `If-Match: *`) to replace an existing record." }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userName\": \"bjensen\",\n  \"sn\": \"Jensen\",\n  \"givenName\": \"Barbara\",\n  \"mail\": \"bjensen@example.com\",\n  \"password\": \"Passw0rd\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/managed/user/{{userId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "managed", "user", "{{userId}}" ],
+							"variable": [
+								{ "key": "userId", "value": "bjensen", "description": "Caller-supplied `_id` for the user." }
+							]
+						},
+						"description": "Creates a new user with a known `_id`, or replaces the entire record if it already exists."
+					}
+				},
+				{
+					"name": "Patch user by ID",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "[\n  {\n    \"operation\": \"replace\",\n    \"field\": \"/telephoneNumber\",\n    \"value\": \"555-9999\"\n  },\n  {\n    \"operation\": \"add\",\n    \"field\": \"/description\",\n    \"value\": \"Updated via PATCH\"\n  }\n]"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/managed/user/{{userId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "managed", "user", "{{userId}}" ],
+							"variable": [
+								{ "key": "userId", "value": "" }
+							]
+						},
+						"description": "Updates specified fields of a managed user via JSON Patch."
+					}
+				},
+				{
+					"name": "Patch user by userName (POST action=patch)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "[\n  {\n    \"operation\": \"replace\",\n    \"field\": \"/mail\",\n    \"value\": \"new.address@example.com\"\n  }\n]"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/managed/user?_action=patch&_queryId=for-userName&uid=bjensen",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "managed", "user" ],
+							"query": [
+								{ "key": "_action", "value": "patch" },
+								{ "key": "_queryId", "value": "for-userName" },
+								{ "key": "uid", "value": "bjensen", "description": "The `userName` of the user to patch." }
+							]
+						},
+						"description": "Selectively updates a user identified by `userName` instead of `_id`."
+					}
+				},
+				{
+					"name": "Delete user by ID",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/managed/user/{{userId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "managed", "user", "{{userId}}" ],
+							"variable": [
+								{ "key": "userId", "value": "" }
+							]
+						},
+						"description": "Removes the specified managed user from the repository."
+					}
+				}
+			]
+		},
+		{
+			"name": "Managed Organizations",
+			"description": "Managed organization objects under `/openidm/managed/organization`.\n\nSource: https://docs.pingidentity.com/pingidm/8.1/rest-api-reference/endpoints/rest-managed-organizations.html",
+			"item": [
+				{
+					"name": "List all organization IDs",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/managed/organization?_queryFilter=true&_fields=_id",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "managed", "organization" ],
+							"query": [
+								{ "key": "_queryFilter", "value": "true" },
+								{ "key": "_fields", "value": "_id" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Query organizations by filter",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/managed/organization?_queryFilter=name eq \"Sales\"",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "managed", "organization" ],
+							"query": [
+								{ "key": "_queryFilter", "value": "name eq \"Sales\"" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Get organization by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/managed/organization/{{orgId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "managed", "organization", "{{orgId}}" ],
+							"variable": [ { "key": "orgId", "value": "" } ]
+						}
+					}
+				},
+				{
+					"name": "Create or replace organization (PUT)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Sales\",\n  \"description\": \"Sales organization\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/managed/organization/{{orgId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "managed", "organization", "{{orgId}}" ],
+							"variable": [ { "key": "orgId", "value": "sales" } ]
+						}
+					}
+				},
+				{
+					"name": "Create organization (POST action=create)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Engineering\",\n  \"description\": \"Engineering organization\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/managed/organization?_action=create",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "managed", "organization" ],
+							"query": [ { "key": "_action", "value": "create" } ]
+						}
+					}
+				},
+				{
+					"name": "Delete organization",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/managed/organization/{{orgId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "managed", "organization", "{{orgId}}" ],
+							"variable": [ { "key": "orgId", "value": "" } ]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "System Objects",
+			"description": "Remote system objects accessed through OpenICF connectors at `/openidm/system`.\n\nSource: https://docs.pingidentity.com/pingidm/8.1/rest-api-reference/endpoints/rest-system-objects.html",
+			"item": [
+				{
+					"name": "List available connectors",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/system?_action=availableConnectors",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "system" ],
+							"query": [ { "key": "_action", "value": "availableConnectors" } ]
+						}
+					}
+				},
+				{
+					"name": "Create core connector configuration",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"connectorRef\": {\n    \"connectorName\": \"org.identityconnectors.ldap.LdapConnector\",\n    \"bundleName\": \"org.openidentityplatform.openicf.connectors.ldap-connector\",\n    \"bundleVersion\": \"1.5.20.21\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/system?_action=createCoreConfig",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "system" ],
+							"query": [ { "key": "_action", "value": "createCoreConfig" } ]
+						}
+					}
+				},
+				{
+					"name": "Create full connector configuration",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"connectorRef\": { },\n  \"configurationProperties\": { }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/system?_action=createFullConfig",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "system" ],
+							"query": [ { "key": "_action", "value": "createFullConfig" } ]
+						}
+					}
+				},
+				{
+					"name": "Test all systems",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/system?_action=test",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "system" ],
+							"query": [ { "key": "_action", "value": "test" } ]
+						}
+					}
+				},
+				{
+					"name": "Validate connector configuration (testConfig)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"connectorRef\": { },\n  \"configurationProperties\": { }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/system?_action=testConfig",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "system" ],
+							"query": [ { "key": "_action", "value": "testConfig" } ]
+						}
+					}
+				},
+				{
+					"name": "Trigger liveSync (global)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/system?_action=liveSync&source=system/{{systemName}}/{{systemObject}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "system" ],
+							"query": [
+								{ "key": "_action", "value": "liveSync" },
+								{ "key": "source", "value": "system/{{systemName}}/{{systemObject}}" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Test specific system",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/system/{{systemName}}?_action=test",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "system", "{{systemName}}" ],
+							"query": [ { "key": "_action", "value": "test" } ],
+							"variable": [ { "key": "systemName", "value": "ldap" } ]
+						}
+					}
+				},
+				{
+					"name": "Trigger liveSync on object",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/system/{{systemName}}/{{systemObject}}?_action=liveSync",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "system", "{{systemName}}", "{{systemObject}}" ],
+							"query": [ { "key": "_action", "value": "liveSync" } ],
+							"variable": [
+								{ "key": "systemName", "value": "ldap" },
+								{ "key": "systemObject", "value": "account" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Authenticate to system object",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"bjensen\",\n  \"password\": \"Passw0rd\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/system/{{systemName}}/{{systemObject}}?_action=authenticate",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "system", "{{systemName}}", "{{systemObject}}" ],
+							"query": [ { "key": "_action", "value": "authenticate" } ],
+							"variable": [
+								{ "key": "systemName", "value": "ldap" },
+								{ "key": "systemObject", "value": "account" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Create system object",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"uid\": \"bjensen\",\n  \"cn\": \"Barbara Jensen\",\n  \"sn\": \"Jensen\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/system/{{systemName}}/{{systemObject}}?_action=create",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "system", "{{systemName}}", "{{systemObject}}" ],
+							"query": [ { "key": "_action", "value": "create" } ],
+							"variable": [
+								{ "key": "systemName", "value": "ldap" },
+								{ "key": "systemObject", "value": "account" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Run script on system object",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/system/{{systemName}}/{{systemObject}}?_action=script&_scriptId={{scriptId}}&scriptExecuteMode=resource",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "system", "{{systemName}}", "{{systemObject}}" ],
+							"query": [
+								{ "key": "_action", "value": "script" },
+								{ "key": "_scriptId", "value": "{{scriptId}}" },
+								{ "key": "scriptExecuteMode", "value": "resource" }
+							],
+							"variable": [
+								{ "key": "systemName", "value": "ldap" },
+								{ "key": "systemObject", "value": "account" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Query all system object IDs",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/system/{{systemName}}/{{systemObject}}?_queryId=query-all-ids",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "system", "{{systemName}}", "{{systemObject}}" ],
+							"query": [ { "key": "_queryId", "value": "query-all-ids" } ],
+							"variable": [
+								{ "key": "systemName", "value": "ldap" },
+								{ "key": "systemObject", "value": "account" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Query system objects with filter",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/system/{{systemName}}/{{systemObject}}?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "system", "{{systemName}}", "{{systemObject}}" ],
+							"query": [ { "key": "_queryFilter", "value": "true" } ],
+							"variable": [
+								{ "key": "systemName", "value": "ldap" },
+								{ "key": "systemObject", "value": "account" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Replace system object (PUT)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"uid\": \"bjensen\",\n  \"cn\": \"Barbara Jensen\",\n  \"sn\": \"Jensen\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/system/{{systemName}}/{{systemObject}}/{{objectId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "system", "{{systemName}}", "{{systemObject}}", "{{objectId}}" ]
+						}
+					}
+				},
+				{
+					"name": "Patch system object",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "[\n  { \"operation\": \"replace\", \"field\": \"/sn\", \"value\": \"NewSurname\" }\n]"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/system/{{systemName}}/{{systemObject}}/{{objectId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "system", "{{systemName}}", "{{systemObject}}", "{{objectId}}" ]
+						}
+					}
+				},
+				{
+					"name": "Delete system object",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/system/{{systemName}}/{{systemObject}}/{{objectId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "system", "{{systemName}}", "{{systemObject}}", "{{objectId}}" ]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Internal Objects",
+			"description": "Internal users and roles under `/openidm/internal`.\n\nSource: https://docs.pingidentity.com/pingidm/8.1/rest-api-reference/endpoints/rest-internal.html",
+			"item": [
+				{
+					"name": "List internal roles",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/internal/role?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "internal", "role" ],
+							"query": [ { "key": "_queryFilter", "value": "true" } ]
+						}
+					}
+				},
+				{
+					"name": "List internal role IDs",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/internal/role?_queryFilter=true&_fields=_id",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "internal", "role" ],
+							"query": [
+								{ "key": "_queryFilter", "value": "true" },
+								{ "key": "_fields", "value": "_id" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Get internal role with members",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/internal/role/{{roleId}}?_fields=*,authzMembers",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "internal", "role", "{{roleId}}" ],
+							"query": [ { "key": "_fields", "value": "*,authzMembers" } ],
+							"variable": [ { "key": "roleId", "value": "openidm-admin" } ]
+						}
+					}
+				},
+				{
+					"name": "List internal users",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/internal/user?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "internal", "user" ],
+							"query": [ { "key": "_queryFilter", "value": "true" } ]
+						}
+					}
+				},
+				{
+					"name": "Create or set internal user password (PUT)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"password\": \"Passw0rd\",\n  \"roles\": [\n    { \"_ref\": \"internal/role/openidm-admin\" }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/internal/user/{{internalUser}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "internal", "user", "{{internalUser}}" ],
+							"variable": [ { "key": "internalUser", "value": "" } ]
+						}
+					}
+				},
+				{
+					"name": "Patch internal user roles",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "[\n  {\n    \"operation\": \"add\",\n    \"field\": \"/roles/-\",\n    \"value\": { \"_ref\": \"internal/role/openidm-authorized\" }\n  }\n]"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/internal/user/{{internalUser}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "internal", "user", "{{internalUser}}" ],
+							"variable": [ { "key": "internalUser", "value": "" } ]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Schedules",
+			"description": "Scheduler jobs and triggers under `/openidm/scheduler`.\n\nSource: https://docs.pingidentity.com/pingidm/8.1/rest-api-reference/endpoints/rest-schedules.html",
+			"item": [
+				{
+					"name": "Validate cron expression",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"cronExpression\": \"0 0/30 * * * ?\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/scheduler?_action=validateQuartzCronExpression",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "scheduler" ],
+							"query": [ { "key": "_action", "value": "validateQuartzCronExpression" } ]
+						}
+					}
+				},
+				{
+					"name": "Query all schedules",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/scheduler/job?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "scheduler", "job" ],
+							"query": [ { "key": "_queryFilter", "value": "true" } ]
+						}
+					}
+				},
+				{
+					"name": "Create schedule (system-generated ID)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"type\": \"cron\",\n  \"schedule\": \"0 0/30 * * * ?\",\n  \"persisted\": true,\n  \"misfirePolicy\": \"fireAndProceed\",\n  \"invokeService\": \"sync\",\n  \"invokeContext\": {\n    \"action\": \"reconcile\",\n    \"mapping\": \"systemLdapAccounts_managedUser\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/scheduler/job?_action=create",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "scheduler", "job" ],
+							"query": [ { "key": "_action", "value": "create" } ]
+						}
+					}
+				},
+				{
+					"name": "List currently executing jobs",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/scheduler/job?_action=listCurrentlyExecutingJobs",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "scheduler", "job" ],
+							"query": [ { "key": "_action", "value": "listCurrentlyExecutingJobs" } ]
+						}
+					}
+				},
+				{
+					"name": "Pause all jobs",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/scheduler/job?_action=pauseJobs",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "scheduler", "job" ],
+							"query": [ { "key": "_action", "value": "pauseJobs" } ]
+						}
+					}
+				},
+				{
+					"name": "Resume all jobs",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/scheduler/job?_action=resumeJobs",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "scheduler", "job" ],
+							"query": [ { "key": "_action", "value": "resumeJobs" } ]
+						}
+					}
+				},
+				{
+					"name": "Get schedule",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/scheduler/job/{{jobId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "scheduler", "job", "{{jobId}}" ]
+						}
+					}
+				},
+				{
+					"name": "Create or update schedule (PUT)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"type\": \"cron\",\n  \"schedule\": \"0 0/30 * * * ?\",\n  \"persisted\": true,\n  \"invokeService\": \"sync\",\n  \"invokeContext\": {\n    \"action\": \"reconcile\",\n    \"mapping\": \"systemLdapAccounts_managedUser\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/scheduler/job/{{jobId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "scheduler", "job", "{{jobId}}" ]
+						}
+					}
+				},
+				{
+					"name": "Delete schedule",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/scheduler/job/{{jobId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "scheduler", "job", "{{jobId}}" ]
+						}
+					}
+				},
+				{
+					"name": "Trigger schedule manually",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "resource=2.0" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/scheduler/job/{{jobId}}?_action=trigger",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "scheduler", "job", "{{jobId}}" ],
+							"query": [ { "key": "_action", "value": "trigger" } ]
+						}
+					}
+				},
+				{
+					"name": "Pause schedule",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "resource=2.0" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/scheduler/job/{{jobId}}?_action=pause",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "scheduler", "job", "{{jobId}}" ],
+							"query": [ { "key": "_action", "value": "pause" } ]
+						}
+					}
+				},
+				{
+					"name": "Resume schedule",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "resource=2.0" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/scheduler/job/{{jobId}}?_action=resume",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "scheduler", "job", "{{jobId}}" ],
+							"query": [ { "key": "_action", "value": "resume" } ]
+						}
+					}
+				},
+				{
+					"name": "Query triggers",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/scheduler/trigger?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "scheduler", "trigger" ],
+							"query": [ { "key": "_queryFilter", "value": "true" } ]
+						}
+					}
+				},
+				{
+					"name": "Get trigger",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/scheduler/trigger/{{triggerId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "scheduler", "trigger", "{{triggerId}}" ]
+						}
+					}
+				},
+				{
+					"name": "List acquired triggers",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/scheduler/acquiredTriggers",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "scheduler", "acquiredTriggers" ]
+						}
+					}
+				},
+				{
+					"name": "List waiting triggers",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/scheduler/waitingTriggers",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "scheduler", "waitingTriggers" ]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Schema",
+			"description": "Schema endpoints under `/openidm/schema`.\n\nSource: https://docs.pingidentity.com/pingidm/8.1/rest-api-reference/endpoints/rest-schema.html",
+			"item": [
+				{
+					"name": "Get managed/user schema",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/schema/managed/user",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "schema", "managed", "user" ]
+						}
+					}
+				},
+				{
+					"name": "Get managed/role schema",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/schema/managed/role",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "schema", "managed", "role" ]
+						}
+					}
+				},
+				{
+					"name": "Get managed/organization schema",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/schema/managed/organization",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "schema", "managed", "organization" ]
+						}
+					}
+				},
+				{
+					"name": "Get managed/assignment schema",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/schema/managed/assignment",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "schema", "managed", "assignment" ]
+						}
+					}
+				},
+				{
+					"name": "Get custom relationship property (V2)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "resource=2.0" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/schema/managed/user/properties/{{propertyName}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "schema", "managed", "user", "properties", "{{propertyName}}" ]
+						}
+					}
+				},
+				{
+					"name": "Create or update custom relationship property (V2)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "resource=2.0" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"type\": \"relationship\",\n  \"reverseRelationship\": true,\n  \"reversePropertyName\": \"reports\",\n  \"validate\": true,\n  \"resourceCollection\": [\n    {\n      \"path\": \"managed/user\",\n      \"label\": \"User\",\n      \"query\": { \"queryFilter\": \"true\", \"fields\": [\"userName\", \"givenName\", \"sn\"] }\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/schema/managed/user/properties/{{propertyName}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "schema", "managed", "user", "properties", "{{propertyName}}" ]
+						}
+					}
+				},
+				{
+					"name": "Delete custom relationship property (V2)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "resource=2.0" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/schema/managed/user/properties/{{propertyName}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "schema", "managed", "user", "properties", "{{propertyName}}" ]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Scanning Tasks",
+			"description": "Task scanner endpoints under `/openidm/taskscanner`.\n\nSource: https://docs.pingidentity.com/pingidm/8.1/rest-api-reference/endpoints/rest-task-scanner.html",
+			"item": [
+				{
+					"name": "List all task scans",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/taskscanner",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "taskscanner" ]
+						}
+					}
+				},
+				{
+					"name": "Get task scan",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/taskscanner/{{scanId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "taskscanner", "{{scanId}}" ]
+						}
+					}
+				},
+				{
+					"name": "Execute task scan",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/taskscanner?_action=execute&name={{taskName}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "taskscanner" ],
+							"query": [
+								{ "key": "_action", "value": "execute" },
+								{ "key": "name", "value": "{{taskName}}" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Cancel task scan",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/taskscanner/{{scanId}}?_action=cancel",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "taskscanner", "{{scanId}}" ],
+							"query": [ { "key": "_action", "value": "cancel" } ]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Audit Logs",
+			"description": "Audit endpoints under `/openidm/audit`. Note: query and read on the audit endpoint are deprecated and will be removed in a future release.\n\nSource: https://docs.pingidentity.com/pingidm/8.1/rest-api-reference/endpoints/rest-audit-logs.html",
+			"item": [
+				{
+					"name": "List available audit handlers",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/audit?_action=availableHandlers",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "audit" ],
+							"query": [ { "key": "_action", "value": "availableHandlers" } ]
+						}
+					}
+				},
+				{
+					"name": "Query recon audit log",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/audit/recon?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "audit", "recon" ],
+							"query": [ { "key": "_queryFilter", "value": "true" } ]
+						}
+					}
+				},
+				{
+					"name": "Get recon audit entry",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/audit/recon/{{entryId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "audit", "recon", "{{entryId}}" ]
+						}
+					}
+				},
+				{
+					"name": "Query recon by reconId",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/audit/recon?_queryFilter=/reconId+eq+\"{{reconId}}\"",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "audit", "recon" ],
+							"query": [ { "key": "_queryFilter", "value": "/reconId+eq+\"{{reconId}}\"" } ]
+						}
+					}
+				},
+				{
+					"name": "Query sync audit log",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/audit/sync?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "audit", "sync" ],
+							"query": [ { "key": "_queryFilter", "value": "true" } ]
+						}
+					}
+				},
+				{
+					"name": "Get sync audit entry",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/audit/sync/{{entryId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "audit", "sync", "{{entryId}}" ]
+						}
+					}
+				},
+				{
+					"name": "Query activity log",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/audit/activity?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "audit", "activity" ],
+							"query": [ { "key": "_queryFilter", "value": "true" } ]
+						}
+					}
+				},
+				{
+					"name": "Query activity by transactionId",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/audit/activity?_queryFilter=transactionId eq \"{{transactionId}}\"",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "audit", "activity" ],
+							"query": [ { "key": "_queryFilter", "value": "transactionId eq \"{{transactionId}}\"" } ]
+						}
+					}
+				},
+				{
+					"name": "Query access audit log",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/audit/access?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "audit", "access" ],
+							"query": [ { "key": "_queryFilter", "value": "true" } ]
+						}
+					}
+				},
+				{
+					"name": "Query authentication audit log",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/audit/authentication?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "audit", "authentication" ],
+							"query": [ { "key": "_queryFilter", "value": "true" } ]
+						}
+					}
+				},
+				{
+					"name": "Query authentication by principal",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/audit/authentication?_queryFilter=/principal+eq+\"{{principal}}\"",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "audit", "authentication" ],
+							"query": [ { "key": "_queryFilter", "value": "/principal+eq+\"{{principal}}\"" } ]
+						}
+					}
+				},
+				{
+					"name": "Query config audit log",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/audit/config?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "audit", "config" ],
+							"query": [ { "key": "_queryFilter", "value": "true" } ]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Reconciliation",
+			"description": "Reconciliation endpoints under `/openidm/recon`.\n\nSource: https://docs.pingidentity.com/pingidm/8.1/rest-api-reference/endpoints/rest-recon.html",
+			"item": [
+				{
+					"name": "List all reconciliation runs",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/recon",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "recon" ]
+						}
+					}
+				},
+				{
+					"name": "Get reconciliation run",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/recon/{{reconId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "recon", "{{reconId}}" ]
+						}
+					}
+				},
+				{
+					"name": "Launch reconciliation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/recon?_action=recon&mapping={{mappingName}}&waitForCompletion=false",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "recon" ],
+							"query": [
+								{ "key": "_action", "value": "recon" },
+								{ "key": "mapping", "value": "{{mappingName}}" },
+								{ "key": "waitForCompletion", "value": "false" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Reconcile by source ID",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/recon?_action=reconById&mapping={{mappingName}}&id={{sourceId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "recon" ],
+							"query": [
+								{ "key": "_action", "value": "reconById" },
+								{ "key": "mapping", "value": "{{mappingName}}" },
+								{ "key": "id", "value": "{{sourceId}}" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Cancel reconciliation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/recon/{{reconId}}?_action=cancel",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "recon", "{{reconId}}" ],
+							"query": [ { "key": "_action", "value": "cancel" } ]
+						}
+					}
+				},
+				{
+					"name": "List association summaries",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/recon/assoc?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "recon", "assoc" ],
+							"query": [ { "key": "_queryFilter", "value": "true" } ]
+						}
+					}
+				},
+				{
+					"name": "Get association summary for run",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/recon/assoc/{{reconId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "recon", "assoc", "{{reconId}}" ]
+						}
+					}
+				},
+				{
+					"name": "Get association entries",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/recon/assoc/{{reconId}}/entry?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "recon", "assoc", "{{reconId}}", "entry" ],
+							"query": [ { "key": "_queryFilter", "value": "true" } ]
+						}
+					}
+				},
+				{
+					"name": "Delete reconciliation run data",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/recon/{{reconId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "recon", "{{reconId}}" ]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Synchronization Service",
+			"description": "Synchronization endpoints under `/openidm/sync`.\n\nSource: https://docs.pingidentity.com/pingidm/8.1/rest-api-reference/endpoints/rest-sync.html",
+			"item": [
+				{
+					"name": "Get linked resources",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/sync?_action=getLinkedResources&resourceName=managed/user/{{userId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "sync" ],
+							"query": [
+								{ "key": "_action", "value": "getLinkedResources" },
+								{ "key": "resourceName", "value": "managed/user/{{userId}}" }
+							]
+						}
+					}
+				},
+				{
+					"name": "List sync mappings",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/sync/mappings?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "sync", "mappings" ],
+							"query": [ { "key": "_queryFilter", "value": "true" } ]
+						}
+					}
+				},
+				{
+					"name": "List queued sync events",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/sync/queue?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "sync", "queue" ],
+							"query": [ { "key": "_queryFilter", "value": "true" } ]
+						}
+					}
+				},
+				{
+					"name": "Delete queued sync event",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/sync/queue/{{eventId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "sync", "queue", "{{eventId}}" ]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Scripts",
+			"description": "Script endpoints under `/openidm/script`.\n\nSource: https://docs.pingidentity.com/pingidm/8.1/rest-api-reference/endpoints/rest-scripts.html",
+			"item": [
+				{
+					"name": "Compile script",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"type\": \"text/javascript\",\n  \"source\": \"1 + 1\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/script?_action=compile",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "script" ],
+							"query": [ { "key": "_action", "value": "compile" } ]
+						}
+					}
+				},
+				{
+					"name": "Evaluate script",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"type\": \"text/javascript\",\n  \"source\": \"var x = 1; x + 2;\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/script?_action=eval",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "script" ],
+							"query": [ { "key": "_action", "value": "eval" } ]
+						}
+					}
+				},
+				{
+					"name": "Evaluate script from file",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"type\": \"text/javascript\",\n  \"file\": \"script/onCreateUser.js\",\n  \"globals\": {\n    \"input\": { }\n  }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/script?_action=eval",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "script" ],
+							"query": [ { "key": "_action", "value": "eval" } ]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Privileges",
+			"description": "Privilege query endpoints under `/openidm/privilege`. Privileges are part of internal roles — use the Internal Objects folder to create or modify them.\n\nSource: https://docs.pingidentity.com/pingidm/8.1/rest-api-reference/endpoints/rest-privileges.html",
+			"item": [
+				{
+					"name": "List privileges for current user",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/privilege?_action=listPrivileges",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "privilege" ],
+							"query": [ { "key": "_action", "value": "listPrivileges" } ]
+						}
+					}
+				},
+				{
+					"name": "Get privileges for resource",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/privilege/{{resourcePath}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "privilege", "{{resourcePath}}" ],
+							"variable": [ { "key": "resourcePath", "value": "managed/user", "description": "Resource path, e.g. `managed/user`." } ]
+						}
+					}
+				},
+				{
+					"name": "Get privileges for object",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/privilege/{{resourcePath}}/{{objectId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "privilege", "{{resourcePath}}", "{{objectId}}" ],
+							"variable": [
+								{ "key": "resourcePath", "value": "managed/user" },
+								{ "key": "objectId", "value": "" }
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Email",
+			"description": "External email service under `/openidm/external/email`.\n\nSource: https://docs.pingidentity.com/pingidm/8.1/rest-api-reference/endpoints/rest-email.html",
+			"item": [
+				{
+					"name": "Send email",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"from\": \"admin@example.com\",\n  \"to\": \"recipient@example.com\",\n  \"cc\": \"\",\n  \"bcc\": \"\",\n  \"subject\": \"Hello from IDM\",\n  \"body\": \"Plain-text email body\",\n  \"type\": \"text/plain\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/external/email?_action=send",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "external", "email" ],
+							"query": [ { "key": "_action", "value": "send" } ]
+						}
+					}
+				},
+				{
+					"name": "Send templated email",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"templateName\": \"welcomeUser\",\n  \"to\": \"recipient@example.com\",\n  \"object\": {\n    \"userName\": \"bjensen\",\n    \"givenName\": \"Barbara\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/external/email?_action=sendTemplate",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "external", "email" ],
+							"query": [ { "key": "_action", "value": "sendTemplate" } ]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "File Upload",
+			"description": "File handler endpoints under `/openidm/file/handler` (configured via `conf/file-handler.json`).\n\nSource: https://docs.pingidentity.com/pingidm/8.1/rest-api-reference/endpoints/rest-file-upload.html",
+			"item": [
+				{
+					"name": "Upload file",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"content\": \"<base64-encoded file content>\",\n  \"mimeType\": \"image/png\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/file/handler/{{filename}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "file", "handler", "{{filename}}" ]
+						}
+					}
+				},
+				{
+					"name": "Get file (base64 in JSON)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/file/handler/{{filename}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "file", "handler", "{{filename}}" ]
+						}
+					}
+				},
+				{
+					"name": "Get file content with MIME type",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/file/handler/{{filename}}?_fields=content&_mimeType=image/png",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "file", "handler", "{{filename}}" ],
+							"query": [
+								{ "key": "_fields", "value": "content" },
+								{ "key": "_mimeType", "value": "image/png" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete file",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/file/handler/{{filename}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "file", "handler", "{{filename}}" ]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Bulk Import",
+			"description": "Bulk CSV import endpoints under `/openidm/csv` and the upload/export servlet paths.\n\nSource: https://docs.pingidentity.com/pingidm/8.1/rest-api-reference/endpoints/rest-bulk-import.html",
+			"item": [
+				{
+					"name": "Get CSV template header",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/csv/template?resourceCollection=managed/user&_fields=header&_mimeType=text/csv",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "csv", "template" ],
+							"query": [
+								{ "key": "resourceCollection", "value": "managed/user" },
+								{ "key": "_fields", "value": "header" },
+								{ "key": "_mimeType", "value": "text/csv" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Upload CSV file",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{ "key": "file", "type": "file", "src": "" }
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/upload/csv/{{resourceCollection}}?uniqueProperty=userName",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "upload", "csv", "{{resourceCollection}}" ],
+							"query": [
+								{ "key": "uniqueProperty", "value": "userName", "description": "Comma-delimited list of unique properties." }
+							],
+							"variable": [ { "key": "resourceCollection", "value": "managed/user" } ]
+						}
+					}
+				},
+				{
+					"name": "List imports with errors / temp records",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/csv/metadata?_action=cleanupList",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "csv", "metadata" ],
+							"query": [ { "key": "_action", "value": "cleanupList" } ]
+						}
+					}
+				},
+				{
+					"name": "Cleanup import",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/csv/metadata/{{importUUID}}?_action=cleanup&deleteErrorRecords=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "csv", "metadata", "{{importUUID}}" ],
+							"query": [
+								{ "key": "_action", "value": "cleanup" },
+								{ "key": "deleteErrorRecords", "value": "true" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Cancel in-progress import",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/csv/metadata/{{importUUID}}?_action=cancel",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "csv", "metadata", "{{importUUID}}" ],
+							"query": [ { "key": "_action", "value": "cancel" } ]
+						}
+					}
+				},
+				{
+					"name": "Delete import record",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/csv/metadata/{{importUUID}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "csv", "metadata", "{{importUUID}}" ]
+						}
+					}
+				},
+				{
+					"name": "Query import records",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/csv/metadata?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "csv", "metadata" ],
+							"query": [ { "key": "_queryFilter", "value": "true" } ]
+						}
+					}
+				},
+				{
+					"name": "Get import record",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/csv/metadata/{{importUUID}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "csv", "metadata", "{{importUUID}}" ]
+						}
+					}
+				},
+				{
+					"name": "Download import failures CSV",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/export/csvImportFailures/{{importUUID}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "export", "csvImportFailures", "{{importUUID}}" ]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Server State",
+			"description": "Server health, version, and UI configuration endpoints under `/openidm/info` and `/openidm/health`.\n\nSource: https://docs.pingidentity.com/pingidm/8.1/rest-api-reference/endpoints/rest-info.html",
+			"item": [
+				{
+					"name": "Get server features (deprecated)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/info/features?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "info", "features" ],
+							"query": [ { "key": "_queryFilter", "value": "true" } ]
+						}
+					}
+				},
+				{
+					"name": "Get current login info",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/info/login",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "info", "login" ]
+						}
+					}
+				},
+				{
+					"name": "Ping (deprecated, use /health/live)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/info/ping",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "info", "ping" ]
+						}
+					}
+				},
+				{
+					"name": "Health (deprecated)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/health",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "health" ]
+						}
+					}
+				},
+				{
+					"name": "Health live",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/health/live",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "health", "live" ]
+						}
+					}
+				},
+				{
+					"name": "Health ready",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/health/ready",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "health", "ready" ]
+						}
+					}
+				},
+				{
+					"name": "Get UI configuration",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Accept-Language", "value": "en", "description": "Optional preferred language." }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/info/uiconfig",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "info", "uiconfig" ]
+						}
+					}
+				},
+				{
+					"name": "Get server version",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/info/version",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "info", "version" ]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Cluster Activation",
+			"description": "Active/passive cluster node state endpoints under `/openidm/cluster/active`. Available only when `org.forgerock.feature.cluster.active.passive` and `org.forgerock.feature.cluster.improved` are enabled in `resolver/boot.properties`.\n\nSource: https://docs.pingidentity.com/pingidm/8.1/rest-api-reference/endpoints/rest-cluster-active.html",
+			"item": [
+				{
+					"name": "Get node readiness state",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/cluster/active",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "cluster", "active" ]
+						}
+					}
+				},
+				{
+					"name": "Set node readiness state",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" },
+							{ "key": "If-Match", "value": "*" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"state\": \"ACTIVE\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/cluster/active",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "cluster", "active" ]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Workflows",
+			"description": "Activiti/Flowable workflow endpoints under `/openidm/workflow`.\n\nSource: https://docs.pingidentity.com/pingidm/8.1/rest-api-reference/endpoints/rest-workflows.html",
+			"item": [
+				{
+					"name": "Query process definitions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/processdefinition?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "processdefinition" ],
+							"query": [ { "key": "_queryFilter", "value": "true" } ]
+						}
+					}
+				},
+				{
+					"name": "Filtered query process definitions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/processdefinition?_queryId=filtered-query&category=examples",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "processdefinition" ],
+							"query": [
+								{ "key": "_queryId", "value": "filtered-query" },
+								{ "key": "category", "value": "examples", "description": "Any of: version, deploymentId, category, key, name, processDefinitionResourceName" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Get process definition",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/processdefinition/{{procDefId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "processdefinition", "{{procDefId}}" ]
+						}
+					}
+				},
+				{
+					"name": "Delete process definition",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/processdefinition/{{procDefId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "processdefinition", "{{procDefId}}" ]
+						}
+					}
+				},
+				{
+					"name": "Query task definitions for process",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/processdefinition/{{procDefId}}/taskdefinition?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "processdefinition", "{{procDefId}}", "taskdefinition" ],
+							"query": [ { "key": "_queryFilter", "value": "true" } ]
+						}
+					}
+				},
+				{
+					"name": "Get task definition",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/processdefinition/{{procDefId}}/taskdefinition/{{taskDefId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "processdefinition", "{{procDefId}}", "taskdefinition", "{{taskDefId}}" ]
+						}
+					}
+				},
+				{
+					"name": "Create process instance",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"_key\": \"contractorOnboarding\",\n  \"foo\": \"bar\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/processinstance",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "processinstance" ]
+						}
+					}
+				},
+				{
+					"name": "Query process instances",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/processinstance?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "processinstance" ],
+							"query": [ { "key": "_queryFilter", "value": "true" } ]
+						}
+					}
+				},
+				{
+					"name": "Filtered query process instances",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/processinstance?_queryId=filtered-query&unfinished=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "processinstance" ],
+							"query": [
+								{ "key": "_queryId", "value": "filtered-query" },
+								{ "key": "unfinished", "value": "true", "description": "Any of: processDefinitionId, processDefinitionKey, processInstanceBusinessKey, processInstanceId, superProcessInstanceId, finished, unfinished, involvedUserId, startUserId, startedAfter, startedBefore" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Get process instance",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/processinstance/{{procInstId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "processinstance", "{{procInstId}}" ]
+						}
+					}
+				},
+				{
+					"name": "Delete process instance",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/processinstance/{{procInstId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "processinstance", "{{procInstId}}" ]
+						}
+					}
+				},
+				{
+					"name": "Migrate process instance",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"processDefinitionId\": \"\",\n  \"variables\": { },\n  \"fromActivityIdMap\": {\n    \"123\": { \"toActivityId\": \"\", \"localVariables\": { } }\n  }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/processinstance/{{procInstId}}?_action=migrate",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "processinstance", "{{procInstId}}" ],
+							"query": [ { "key": "_action", "value": "migrate" } ]
+						}
+					}
+				},
+				{
+					"name": "Validate process instance migration",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"processDefinitionId\": \"\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/processinstance/{{procInstId}}?_action=validateMigration",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "processinstance", "{{procInstId}}" ],
+							"query": [ { "key": "_action", "value": "validateMigration" } ]
+						}
+					}
+				},
+				{
+					"name": "Query process instance history",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/processinstance/history?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "processinstance", "history" ],
+							"query": [ { "key": "_queryFilter", "value": "true" } ]
+						}
+					}
+				},
+				{
+					"name": "Get process instance history",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/processinstance/history/{{procInstId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "processinstance", "history", "{{procInstId}}" ]
+						}
+					}
+				},
+				{
+					"name": "Delete process instance history",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/processinstance/history/{{procInstId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "processinstance", "history", "{{procInstId}}" ]
+						}
+					}
+				},
+				{
+					"name": "Query task instances",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/taskinstance?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "taskinstance" ],
+							"query": [ { "key": "_queryFilter", "value": "true" } ]
+						}
+					}
+				},
+				{
+					"name": "Query unassigned tasks",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/taskinstance?_queryId=unassignedTaskQuery",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "taskinstance" ],
+							"query": [ { "key": "_queryId", "value": "unassignedTaskQuery" } ]
+						}
+					}
+				},
+				{
+					"name": "Get task instance",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/taskinstance/{{taskId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "taskinstance", "{{taskId}}" ]
+						}
+					}
+				},
+				{
+					"name": "Update task instance",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"assignee\": \"bjensen\",\n  \"description\": \"\",\n  \"name\": \"\",\n  \"owner\": \"\",\n  \"category\": \"\",\n  \"dueDate\": \"\",\n  \"priority\": 50\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/taskinstance/{{taskId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "taskinstance", "{{taskId}}" ]
+						}
+					}
+				},
+				{
+					"name": "Delete task instance",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/taskinstance/{{taskId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "taskinstance", "{{taskId}}" ]
+						}
+					}
+				},
+				{
+					"name": "Claim task",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": \"bjensen\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/taskinstance/{{taskId}}?_action=claim",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "taskinstance", "{{taskId}}" ],
+							"query": [ { "key": "_action", "value": "claim" } ]
+						}
+					}
+				},
+				{
+					"name": "Complete task",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"decision\": \"approved\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/taskinstance/{{taskId}}?_action=complete",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "taskinstance", "{{taskId}}" ],
+							"query": [ { "key": "_action", "value": "complete" } ]
+						}
+					}
+				},
+				{
+					"name": "Query task instance history",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/taskinstance/history?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "taskinstance", "history" ],
+							"query": [ { "key": "_queryFilter", "value": "true" } ]
+						}
+					}
+				},
+				{
+					"name": "Get task instance history",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/taskinstance/history/{{taskId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "taskinstance", "history", "{{taskId}}" ]
+						}
+					}
+				},
+				{
+					"name": "Create model",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"My model\",\n  \"description\": \"BPMN model\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/model",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "model" ]
+						}
+					}
+				},
+				{
+					"name": "Query models",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/model?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "model" ],
+							"query": [ { "key": "_queryFilter", "value": "true" } ]
+						}
+					}
+				},
+				{
+					"name": "Get model",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/model/{{modelId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "model", "{{modelId}}" ]
+						}
+					}
+				},
+				{
+					"name": "Update model",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Updated model\",\n  \"bpmnXML\": \"<?xml version=\\\"1.0\\\" ... ?>\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/model/{{modelId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "model", "{{modelId}}" ]
+						}
+					}
+				},
+				{
+					"name": "Delete model",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/model/{{modelId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "model", "{{modelId}}" ]
+						}
+					}
+				},
+				{
+					"name": "Deploy model",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/model/{{modelId}}?_action=deploy",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "model", "{{modelId}}" ],
+							"query": [ { "key": "_action", "value": "deploy" } ]
+						}
+					}
+				},
+				{
+					"name": "List model deployments",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/model/{{modelId}}?_action=list_deployments",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "model", "{{modelId}}" ],
+							"query": [ { "key": "_action", "value": "list_deployments" } ]
+						}
+					}
+				},
+				{
+					"name": "Validate BPMN XML",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"bpmnXML\": \"<?xml version=\\\"1.0\\\" ... ?>\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/model?_action=validate_bpmn",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "model" ],
+							"query": [ { "key": "_action", "value": "validate_bpmn" } ]
+						}
+					}
+				},
+				{
+					"name": "Invoke message event",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"messageName\": \"\",\n  \"executionId\": \"\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/execution?_action=message",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "execution" ],
+							"query": [ { "key": "_action", "value": "message" } ]
+						}
+					}
+				},
+				{
+					"name": "Invoke signal event",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"signalName\": \"\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/execution?_action=signal",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "execution" ],
+							"query": [ { "key": "_action", "value": "signal" } ]
+						}
+					}
+				},
+				{
+					"name": "Trigger execution asynchronously",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"executionId\": \"\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/execution?_action=trigger",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "execution" ],
+							"query": [ { "key": "_action", "value": "trigger" } ]
+						}
+					}
+				},
+				{
+					"name": "Query executions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/execution?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "execution" ],
+							"query": [ { "key": "_queryFilter", "value": "true" } ]
+						}
+					}
+				},
+				{
+					"name": "Query jobs",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/job?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "job" ],
+							"query": [ { "key": "_queryFilter", "value": "true" } ]
+						}
+					}
+				},
+				{
+					"name": "Get job",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/job/{{jobId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "job", "{{jobId}}" ]
+						}
+					}
+				},
+				{
+					"name": "Delete job",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/job/{{jobId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "job", "{{jobId}}" ]
+						}
+					}
+				},
+				{
+					"name": "Execute job synchronously",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/job/{{jobId}}?_action=execute",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "job", "{{jobId}}" ],
+							"query": [ { "key": "_action", "value": "execute" } ]
+						}
+					}
+				},
+				{
+					"name": "Job stacktrace",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/job/{{jobId}}?_action=stacktrace",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "job", "{{jobId}}" ],
+							"query": [ { "key": "_action", "value": "stacktrace" } ]
+						}
+					}
+				},
+				{
+					"name": "Query dead-letter jobs",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/job/deadletter?_queryFilter=true",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "job", "deadletter" ],
+							"query": [ { "key": "_queryFilter", "value": "true" } ]
+						}
+					}
+				},
+				{
+					"name": "Get dead-letter job",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/job/deadletter/{{jobId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "job", "deadletter", "{{jobId}}" ]
+						}
+					}
+				},
+				{
+					"name": "Delete dead-letter job",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/job/deadletter/{{jobId}}",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "job", "deadletter", "{{jobId}}" ]
+						}
+					}
+				},
+				{
+					"name": "Execute dead-letter job",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/job/deadletter/{{jobId}}?_action=execute",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "job", "deadletter", "{{jobId}}" ],
+							"query": [ { "key": "_action", "value": "execute" } ]
+						}
+					}
+				},
+				{
+					"name": "Dead-letter job stacktrace",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "X-OpenIDM-Username", "value": "{{username}}" },
+							{ "key": "X-OpenIDM-Password", "value": "{{password}}" },
+							{ "key": "Accept-API-Version", "value": "{{apiVersion}}" }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/openidm/workflow/job/deadletter/{{jobId}}?_action=stacktrace",
+							"host": [ "{{baseUrl}}" ],
+							"path": [ "openidm", "workflow", "job", "deadletter", "{{jobId}}" ],
+							"query": [ { "key": "_action", "value": "stacktrace" } ]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{ "key": "baseUrl", "value": "http://localhost:8080", "type": "string" },
+		{ "key": "username", "value": "openidm-admin", "type": "string" },
+		{ "key": "password", "value": "openidm-admin", "type": "string" },
+		{ "key": "apiVersion", "value": "resource=1.0", "type": "string" }
+	]
+}

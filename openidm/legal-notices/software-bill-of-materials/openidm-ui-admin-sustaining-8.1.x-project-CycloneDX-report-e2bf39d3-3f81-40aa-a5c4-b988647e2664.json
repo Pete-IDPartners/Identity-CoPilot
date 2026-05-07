@@ -1,0 +1,1393 @@
+{
+  "bomFormat" : "CycloneDX",
+  "specVersion" : "1.4",
+  "serialNumber" : "urn:uuid:d166d435-9a9b-4ff1-a619-906305719f60",
+  "version" : 1,
+  "metadata" : {
+    "timestamp" : "2026-03-26T23:28:55Z",
+    "tools" : [ {
+      "vendor" : "Mend.io",
+      "name" : "CycloneDX report generator",
+      "version" : "1.1.0"
+    } ],
+    "authors" : [ {
+      "name" : "Organization: ForgeRock"
+    }, {
+      "name" : "Person: ci (ci@pingidentity.com)"
+    } ],
+    "component" : {
+      "type" : "application",
+      "bom-ref" : "b2d95c82-ebc5-4f5e-831a-fa79240411c0",
+      "name" : "openidm-ui-admin - sustaining-8.1.x"
+    },
+    "properties" : [ {
+      "name" : "reportName",
+      "value" : "Product SBOM Report"
+    } ]
+  },
+  "components" : [ {
+    "type" : "library",
+    "bom-ref" : "handlebars-4.7.7.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "handlebars-4.7.7.js",
+    "version" : "4.7.7",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "cal-heatmap-3.6.2.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "cal-heatmap-3.6.2.js",
+    "version" : "3.6.2",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "htmlsanitizer-1.0.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "htmlsanitizer-1.0.js",
+    "version" : "1.0",
+    "description" : "NONE",
+    "hashes" : [ {
+      "alg" : "SHA-1",
+      "content" : "b1599ff92884e054a30d5d1767d1f5c39448d029"
+    } ],
+    "licenses" : [ {
+      "license" : {
+        "id" : "MIT",
+        "url" : "http://www.opensource.org/licenses/MIT"
+      }
+    } ],
+    "copyright" : "2019 Jitbit",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ],
+    "properties" : [ {
+      "name" : "pkgType",
+      "value" : "MAVEN_ARTIFACT"
+    }, {
+      "name" : "pkgUuid",
+      "value" : "7628029a-ef31-4980-bc84-891b559d6be3"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "dimple-2.1.2.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "dimple-2.1.2.js",
+    "version" : "2.1.2",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "jquery.stickytableheaders-0.1.19.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "jquery.stickytableheaders-0.1.19.js",
+    "version" : "0.1.19",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "react-dom-16.0.0.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "react-dom-16.0.0.js",
+    "version" : "16.0.0",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "trumbowyg-2.4.2.css",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "trumbowyg-2.4.2.css",
+    "version" : "2.4.2",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "xdate-0.8.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "xdate-0.8.js",
+    "version" : "0.8",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "fontawesome-iconpicker-1.0.0.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "fontawesome-iconpicker-1.0.0.js",
+    "version" : "1.0.0",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "bootstrap-tabdrop-1.0.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "bootstrap-tabdrop-1.0.js",
+    "version" : "1.0",
+    "description" : "org.forgerock.commons.ui.libs:bootstrap-tabdrop:js:1.0",
+    "hashes" : [ {
+      "alg" : "SHA-1",
+      "content" : "ad315a7f1885057956f2b48337cd2af945423121"
+    } ],
+    "licenses" : [ {
+      "license" : {
+        "id" : "Apache-2.0",
+        "url" : "http://apache.org/licenses/LICENSE-2.0"
+      }
+    } ],
+    "copyright" : "2012 Copyright 2012 Stefan Petre",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "bootstrap-3.4.1.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "bootstrap-3.4.1.js",
+    "version" : "3.4.1",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "jquery.placeholder-2.0.8.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "jquery.placeholder-2.0.8.js",
+    "version" : "2.0.8",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "selectize-0.12.1.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "selectize-0.12.1.js",
+    "version" : "0.12.1",
+    "description" : "NONE",
+    "hashes" : [ {
+      "alg" : "SHA-1",
+      "content" : "1d629f8b728edcdcd9b9aeef861223ab0dc42592"
+    } ],
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ],
+    "properties" : [ {
+      "name" : "pkgType",
+      "value" : "MAVEN_ARTIFACT"
+    }, {
+      "name" : "pkgUuid",
+      "value" : "87466941-edad-485b-a748-2d6928dcfddd"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "selectize-0.12.1.css",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "selectize-0.12.1.css",
+    "version" : "0.12.1",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "backbone-1.4.0.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "backbone-1.4.0.js",
+    "version" : "1.4.0",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "backbone.paginator.min-2.0.8.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "backbone.paginator.min-2.0.8.js",
+    "version" : "2.0.8",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "js2form-2.0-769718a.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "js2form-2.0-769718a.js",
+    "version" : "2.0-769718a",
+    "description" : "org.forgerock.commons.ui.libs:js2form:js:2.0-769718a",
+    "hashes" : [ {
+      "alg" : "SHA-1",
+      "content" : "ba50e7dd617d4140fc726bf811171fe90afc6816"
+    } ],
+    "licenses" : [ {
+      "license" : {
+        "id" : "MIT",
+        "url" : "http://www.opensource.org/licenses/MIT"
+      }
+    } ],
+    "copyright" : "2010 Copyright (c) 2010 Maxim Vasiliev",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "backgrid-filter.min-0.3.7.css",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "backgrid-filter.min-0.3.7.css",
+    "version" : "0.3.7",
+    "description" : "NONE",
+    "hashes" : [ {
+      "alg" : "SHA-1",
+      "content" : "f268f7519b3b5402917f025ddc383b79848f7e34"
+    } ],
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ],
+    "properties" : [ {
+      "name" : "pkgType",
+      "value" : "MAVEN_ARTIFACT"
+    }, {
+      "name" : "pkgUuid",
+      "value" : "bac93a62-b936-4f8c-a214-a0688d6aaafd"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "qunit-1.15.0.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "qunit-1.15.0.js",
+    "version" : "1.15.0",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "bootstrap-dialog-1.34.4.css",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "bootstrap-dialog-1.34.4.css",
+    "version" : "1.34.4",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "cola-3.3.3.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "cola-3.3.3.js",
+    "version" : "3.3.3",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "jsoneditor-0.7.23.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "jsoneditor-0.7.23.js",
+    "version" : "0.7.23",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "moment-2.29.4.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "moment-2.29.4.js",
+    "version" : "2.29.4",
+    "description" : "NONE",
+    "hashes" : [ {
+      "alg" : "SHA-1",
+      "content" : "d4f50308961144876b2b5fa57684b737694a4b04"
+    } ],
+    "licenses" : [ {
+      "license" : {
+        "id" : "MIT",
+        "url" : "http://www.opensource.org/licenses/MIT"
+      }
+    } ],
+    "copyright" : "Copyright (c) JS Foundation and other contributors",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ],
+    "properties" : [ {
+      "name" : "pkgType",
+      "value" : "MAVEN_ARTIFACT"
+    }, {
+      "name" : "pkgUuid",
+      "value" : "2ff7eee1-98b4-405a-b48f-aef5dc9e2325"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "jquery-3.5.1.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "jquery-3.5.1.js",
+    "version" : "3.5.1",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "titatoggle-1.2.6.css",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "titatoggle-1.2.6.css",
+    "version" : "1.2.6",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "font-awesome-4.7.0.zip",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "font-awesome-4.7.0.zip",
+    "version" : "4.7.0",
+    "description" : "org.forgerock.commons.ui.libs:font-awesome:zip:4.7.0",
+    "hashes" : [ {
+      "alg" : "SHA-1",
+      "content" : "173e2c16835a5174a330301b67ce240d29320345"
+    } ],
+    "licenses" : [ {
+      "license" : {
+        "id" : "MIT",
+        "url" : "http://www.opensource.org/licenses/MIT"
+      }
+    } ],
+    "copyright" : "2016 Copyright @fontawesome",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "backgrid-filter.min-0.3.7.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "backgrid-filter.min-0.3.7.js",
+    "version" : "0.3.7",
+    "description" : "NONE",
+    "hashes" : [ {
+      "alg" : "SHA-1",
+      "content" : "b4e369d9d903a53e41ce0f239fe042c117df2b95"
+    } ],
+    "licenses" : [ {
+      "license" : {
+        "id" : "MIT",
+        "url" : "http://www.opensource.org/licenses/MIT"
+      }
+    } ],
+    "copyright" : "2012 Jimmy Yuen Ho Wong",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ],
+    "properties" : [ {
+      "name" : "pkgType",
+      "value" : "MAVEN_ARTIFACT"
+    }, {
+      "name" : "pkgUuid",
+      "value" : "fe265bd0-b2c7-4d41-9e7b-6250bfcceb43"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "org.apache.servicemix.bundles.rhino-1.7.14-2.jar",
+    "group" : "org.apache.servicemix.bundles",
+    "name" : "org.apache.servicemix.bundles.rhino-1.7.14_2.jar",
+    "version" : "1.7.14_2",
+    "description" : "This OSGi bundle wraps rhino and rhino-engine 1.7.14 jar files.",
+    "hashes" : [ {
+      "alg" : "SHA-1",
+      "content" : "f08b7869c28e4cdd444cbe9a77b7f3eb8fe141ae"
+    } ],
+    "licenses" : [ {
+      "license" : {
+        "id" : "Apache-2.0",
+        "url" : "http://apache.org/licenses/LICENSE-2.0"
+      }
+    } ],
+    "copyright" : "The Apache Software Foundation",
+    "purl" : "pkg:maven/org.apache.servicemix.bundles/org.apache.servicemix.bundles.rhino@1.7.14_2",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "http://www.apache.org/"
+    }, {
+      "type" : "distribution",
+      "url" : "http://www.apache.org/"
+    } ],
+    "properties" : [ {
+      "name" : "pkgType",
+      "value" : "MAVEN_ARTIFACT"
+    }, {
+      "name" : "pkgUuid",
+      "value" : "ad9ba564-0dad-4225-9568-5552285526ba"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "CodeMirror-5.62.3.zip",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "CodeMirror-5.62.3.zip",
+    "version" : "5.62.3",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "backgrid.min-0.3.5.less",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "backgrid.min-0.3.5.less",
+    "version" : "0.3.5",
+    "description" : "org.forgerock.commons.ui.libs:backgrid.min:less:0.3.5",
+    "hashes" : [ {
+      "alg" : "SHA-1",
+      "content" : "8a5161396f8242c44342e020371cd4127f52bd00"
+    } ],
+    "licenses" : [ {
+      "license" : {
+        "id" : "MIT",
+        "url" : "http://www.opensource.org/licenses/MIT"
+      }
+    } ],
+    "copyright" : "2014 2014 Copyright (c) 2014 Jimmy Yuen Ho Wong and contributors <wyuenho@gmail.com>",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "sinon-1.15.4.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "sinon-1.15.4.js",
+    "version" : "1.15.4",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "lodash-4.17.21.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "lodash-4.17.21.js",
+    "version" : "4.17.21",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "backbone-relational-0.9.0.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "backbone-relational-0.9.0.js",
+    "version" : "0.9.0",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "backgrid-paginator.min-0.3.5.css",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "backgrid-paginator.min-0.3.5.css",
+    "version" : "0.3.5",
+    "description" : "org.forgerock.commons.ui.libs:backgrid-paginator.min:css:0.3.5",
+    "hashes" : [ {
+      "alg" : "SHA-1",
+      "content" : "ac5e8dfaf837afa1da86b338ac2a418faf54d917"
+    } ],
+    "licenses" : [ {
+      "license" : {
+        "id" : "MIT",
+        "url" : "http://www.opensource.org/licenses/MIT"
+      }
+    } ],
+    "copyright" : "2012 2012 Copyright (c) 2012 Jimmy Yuen Ho Wong",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "forgerock-ui-commons-26.0.21.zip",
+    "group" : "org.forgerock.commons.ui",
+    "name" : "forgerock-ui-commons-26.0.21.zip",
+    "version" : "26.0.21",
+    "description" : "NONE",
+    "hashes" : [ {
+      "alg" : "SHA-1",
+      "content" : "04ef326000806d85e625598d6b064d149cf7cec8"
+    } ],
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ],
+    "properties" : [ {
+      "name" : "pkgType",
+      "value" : "MAVEN_ARTIFACT"
+    }, {
+      "name" : "pkgUuid",
+      "value" : "b5fad7f7-6011-4cc7-82ed-9afe6835c792"
+    }, {
+      "name" : "isProprietary",
+      "value" : "true"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "r-2.1.10.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "r-2.1.10.js",
+    "version" : "2.1.10",
+    "description" : "org.forgerock.commons.ui.libs:r:js:2.1.10",
+    "hashes" : [ {
+      "alg" : "SHA-1",
+      "content" : "056ef76ee5c21166f5f47140b66fa688c579455a"
+    } ],
+    "licenses" : [ {
+      "license" : {
+        "name" : "BSD",
+        "url" : "http://www.linfo.org/bsdlicense.html"
+      }
+    } ],
+    "copyright" : "2018 Copyright (c) 2010-2011, The Dojo Foundation",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "cal-heatmap-3.6.2.css",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "cal-heatmap-3.6.2.css",
+    "version" : "3.6.2",
+    "description" : "org.forgerock.commons.ui.libs:cal-heatmap:css:3.6.2",
+    "hashes" : [ {
+      "alg" : "SHA-1",
+      "content" : "5cca8e1cd4adeb2af425d84c70f7f7c2e6a88371"
+    } ],
+    "licenses" : [ {
+      "license" : {
+        "id" : "MIT",
+        "url" : "http://www.opensource.org/licenses/MIT"
+      }
+    } ],
+    "copyright" : "2012 Copyright (c) 2012 Tyler Kellen, contributors",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "i18next-1.7.3.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "i18next-1.7.3.js",
+    "version" : "1.7.3",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "backgrid-select-all-0.3.5.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "backgrid-select-all-0.3.5.js",
+    "version" : "0.3.5",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "qunit-1.15.0.css",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "qunit-1.15.0.css",
+    "version" : "1.15.0",
+    "description" : "org.forgerock.commons.ui.libs:qunit:css:1.15.0",
+    "hashes" : [ {
+      "alg" : "SHA-1",
+      "content" : "74944e220c1c14c6f2289b1b8719ffa0d37ef55a"
+    } ],
+    "licenses" : [ {
+      "license" : {
+        "id" : "MIT",
+        "url" : "http://www.opensource.org/licenses/MIT"
+      }
+    } ],
+    "copyright" : "2018 Copyright 2006, 2014 jQuery Foundation and other contributors,",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "bootstrap-datetimepicker-4.17.47.css",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "bootstrap-datetimepicker-4.17.47.css",
+    "version" : "4.17.47",
+    "description" : "NONE",
+    "hashes" : [ {
+      "alg" : "SHA-1",
+      "content" : "bfb59134728691755a4b00deebf21ba39adee2d9"
+    } ],
+    "licenses" : [ {
+      "license" : {
+        "id" : "MIT",
+        "url" : "http://www.opensource.org/licenses/MIT"
+      }
+    } ],
+    "copyright" : "2015 (@Eonasdan)",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ],
+    "properties" : [ {
+      "name" : "pkgType",
+      "value" : "MAVEN_ARTIFACT"
+    }, {
+      "name" : "pkgUuid",
+      "value" : "27735c71-b619-4eb3-a962-4aaac1d73cac"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "dragula-3.6.7.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "dragula-3.6.7.js",
+    "version" : "3.6.7",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "ldapjs-filter-2253.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "ldapjs-filter-2253.js",
+    "version" : "2253",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "spin-2.0.1.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "spin-2.0.1.js",
+    "version" : "2.0.1",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "form2js-2.0-769718a.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "form2js-2.0-769718a.js",
+    "version" : "2.0-769718a",
+    "description" : "org.forgerock.commons.ui.libs:form2js:js:2.0-769718a",
+    "hashes" : [ {
+      "alg" : "SHA-1",
+      "content" : "65e7c5b2aca6cdc1b95c563c9c0ce77588d90936"
+    } ],
+    "licenses" : [ {
+      "license" : {
+        "id" : "MIT",
+        "url" : "http://www.opensource.org/licenses/MIT"
+      }
+    } ],
+    "copyright" : "2010 Copyright (c) 2010 Maxim Vasiliev",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "d3-3.5.5.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "d3-3.5.5.js",
+    "version" : "3.5.5",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "jquery-cron-f831f2.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "jquery-cron-f831f2.js",
+    "version" : "f831f2",
+    "description" : "org.forgerock.commons.ui.libs:jquery-cron:js:f831f2",
+    "hashes" : [ {
+      "alg" : "SHA-1",
+      "content" : "19a86a66096c2f1ad1e67cc8adb9fd7e7432b93b"
+    } ],
+    "licenses" : [ {
+      "license" : {
+        "id" : "MIT",
+        "url" : "http://www.opensource.org/licenses/MIT"
+      }
+    } ],
+    "copyright" : "2010 Copyright (c) 2010 Shawn Chin",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "owl.carousel-2.2.1.css",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "owl.carousel-2.2.1.css",
+    "version" : "2.2.1",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "trumbowyg-2.4.2.svg",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "trumbowyg-2.4.2.svg",
+    "version" : "2.4.2",
+    "description" : "org.forgerock.commons.ui.libs:trumbowyg:svg:2.4.2",
+    "hashes" : [ {
+      "alg" : "SHA-1",
+      "content" : "f252dcef397476131b2ff96a3749d2f0a282d8b3"
+    } ],
+    "licenses" : [ {
+      "license" : {
+        "id" : "MIT",
+        "url" : "http://www.opensource.org/licenses/MIT"
+      }
+    } ],
+    "copyright" : "2016 Copyright (c) 2012-2016 Alexandre Demode (Alex-D)",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "jquery.ba-dotimeout-1.0.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "jquery.ba-dotimeout-1.0.js",
+    "version" : "1.0",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "requirejs-2.1.14.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "requirejs-2.1.14.js",
+    "version" : "2.1.14",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "less-1.5.1.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "less-1.5.1.js",
+    "version" : "1.5.1",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "react-16.0.0.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "react-16.0.0.js",
+    "version" : "16.0.0",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "moment-timezone-with-data-0.5.4.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "moment-timezone-with-data-0.5.4.js",
+    "version" : "0.5.4",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "openidm-ui-common-8.1.0-20260325204418-5568d87e094afb1329a01263fb5c4d4c1a189b8c.zip",
+    "group" : "org.forgerock.openidm",
+    "name" : "openidm-ui-common-8.1.0-20260325204418-5568d87e094afb1329a01263fb5c4d4c1a189b8c.zip",
+    "version" : "8.1.0-20260325204418-5568d87e094afb1329a01263fb5c4d4c1a189b8c",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  }, {
+    "type" : "library",
+    "bom-ref" : "bootstrap-datetimepicker-4.17.47.js",
+    "group" : "org.forgerock.commons.ui.libs",
+    "name" : "bootstrap-datetimepicker-4.17.47.js",
+    "version" : "4.17.47",
+    "description" : "NONE",
+    "licenses" : [ {
+      "expression" : "NONE"
+    } ],
+    "copyright" : "NONE",
+    "externalReferences" : [ {
+      "type" : "website",
+      "url" : "NONE"
+    }, {
+      "type" : "distribution",
+      "url" : "NONE"
+    } ]
+  } ],
+  "dependencies" : [ {
+    "ref" : "jquery-cron-f831f2.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "jsoneditor-0.7.23.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "ldapjs-filter-2253.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "backgrid-filter.min-0.3.7.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "fontawesome-iconpicker-1.0.0.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "cal-heatmap-3.6.2.css",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "dimple-2.1.2.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "d3-3.5.5.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "CodeMirror-5.62.3.zip",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "bootstrap-tabdrop-1.0.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "less-1.5.1.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "bootstrap-datetimepicker-4.17.47.css",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "react-dom-16.0.0.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "bootstrap-dialog-1.34.4.css",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "font-awesome-4.7.0.zip",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "react-16.0.0.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "titatoggle-1.2.6.css",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "selectize-0.12.1.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "dragula-3.6.7.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "selectize-0.12.1.css",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "form2js-2.0-769718a.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "jquery.placeholder-2.0.8.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "bootstrap-3.4.1.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "lodash-4.17.21.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "spin-2.0.1.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "xdate-0.8.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "js2form-2.0-769718a.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "backgrid-paginator.min-0.3.5.css",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "backgrid-filter.min-0.3.7.css",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "backgrid-select-all-0.3.5.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "jquery-3.5.1.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "backbone-1.4.0.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "backbone.paginator.min-2.0.8.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "backbone-relational-0.9.0.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "backgrid.min-0.3.5.less",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "moment-2.29.4.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "handlebars-4.7.7.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "i18next-1.7.3.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "requirejs-2.1.14.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "jquery.ba-dotimeout-1.0.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "forgerock-ui-commons-26.0.21.zip",
+    "dependsOn" : [ "react-dom-16.0.0.js", "bootstrap-dialog-1.34.4.css", "font-awesome-4.7.0.zip", "react-16.0.0.js", "titatoggle-1.2.6.css", "selectize-0.12.1.js", "dragula-3.6.7.js", "selectize-0.12.1.css", "form2js-2.0-769718a.js", "jquery.placeholder-2.0.8.js", "bootstrap-3.4.1.js", "lodash-4.17.21.js", "spin-2.0.1.js", "xdate-0.8.js", "js2form-2.0-769718a.js", "backgrid-paginator.min-0.3.5.css", "backgrid-filter.min-0.3.7.css", "backgrid-select-all-0.3.5.js", "jquery-3.5.1.js", "backbone-1.4.0.js", "backbone.paginator.min-2.0.8.js", "backbone-relational-0.9.0.js", "backgrid.min-0.3.5.less", "moment-2.29.4.js", "handlebars-4.7.7.js", "i18next-1.7.3.js", "requirejs-2.1.14.js", "jquery.ba-dotimeout-1.0.js" ]
+  }, {
+    "ref" : "org.apache.servicemix.bundles.rhino-1.7.14-2.jar",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "bootstrap-datetimepicker-4.17.47.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "owl.carousel-2.2.1.css",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "qunit-1.15.0.css",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "sinon-1.15.4.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "qunit-1.15.0.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "openidm-ui-common-8.1.0-20260325204418-5568d87e094afb1329a01263fb5c4d4c1a189b8c.zip",
+    "dependsOn" : [ "owl.carousel-2.2.1.css", "qunit-1.15.0.css", "sinon-1.15.4.js", "qunit-1.15.0.js" ]
+  }, {
+    "ref" : "cal-heatmap-3.6.2.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "jquery.stickytableheaders-0.1.19.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "htmlsanitizer-1.0.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "trumbowyg-2.4.2.svg",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "cola-3.3.3.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "trumbowyg-2.4.2.css",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "r-2.1.10.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "moment-timezone-with-data-0.5.4.js",
+    "dependsOn" : [ ]
+  }, {
+    "ref" : "b2d95c82-ebc5-4f5e-831a-fa79240411c0",
+    "dependsOn" : [ "jquery-cron-f831f2.js", "jsoneditor-0.7.23.js", "ldapjs-filter-2253.js", "backgrid-filter.min-0.3.7.js", "fontawesome-iconpicker-1.0.0.js", "cal-heatmap-3.6.2.css", "dimple-2.1.2.js", "d3-3.5.5.js", "CodeMirror-5.62.3.zip", "bootstrap-tabdrop-1.0.js", "less-1.5.1.js", "bootstrap-datetimepicker-4.17.47.css", "forgerock-ui-commons-26.0.21.zip", "org.apache.servicemix.bundles.rhino-1.7.14-2.jar", "bootstrap-datetimepicker-4.17.47.js", "openidm-ui-common-8.1.0-20260325204418-5568d87e094afb1329a01263fb5c4d4c1a189b8c.zip", "cal-heatmap-3.6.2.js", "dragula-3.6.7.js", "jquery.stickytableheaders-0.1.19.js", "htmlsanitizer-1.0.js", "trumbowyg-2.4.2.svg", "cola-3.3.3.js", "trumbowyg-2.4.2.css", "r-2.1.10.js", "moment-timezone-with-data-0.5.4.js" ]
+  } ]
+}
