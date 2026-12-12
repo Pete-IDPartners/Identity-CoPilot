@@ -9,8 +9,8 @@ USER nginx
 
 COPY --chown=nginx:nginx ${NGINX_CONF} /etc/nginx/conf.d/default.conf
 COPY --chown=nginx:nginx ${WEB_ROOT_LOCATION}/ /usr/share/nginx/html
-COPY --chown=nginx variable_replacement.sh /variable_replacement.sh
-COPY --chown=nginx entrypoint.sh /entrypoint.sh
+COPY --chown=nginx --chmod=0755 variable_replacement.sh /variable_replacement.sh
+COPY --chown=nginx --chmod=0755 entrypoint.sh /entrypoint.sh
 
 ENV IDM_REST_URL="/openidm"
 

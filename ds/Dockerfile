@@ -27,7 +27,7 @@ ENV PEM_TRUSTSTORE_DIRECTORY "/var/run/secrets/keys/truststore"
 
 # Add the runtime scripts to be used if the deployer does not provide an implementation.
 COPY --chown=forgerock:root runtime-scripts /opt/opendj/runtime-scripts
-COPY --chown=forgerock:root *.sh /opt/opendj/
+COPY --chown=forgerock:root --chmod=0755 *.sh /opt/opendj/
 
 # Add custom schema files
 RUN mkdir /opt/opendj/custom-schema

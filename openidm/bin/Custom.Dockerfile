@@ -17,6 +17,8 @@ COPY --chown=forgerock:root . /opt/openidm
 
 WORKDIR /opt/openidm
 
+RUN chmod +x /opt/openidm/bin/*.sh
+
 # Trust the DS demo CA so IDM can StartTLS to ping-ds. The cert is generated
 # on the host by certs/ds/generate.ps1 and copied into openidm/certs/.
 RUN keytool -importcert -noprompt -trustcacerts \

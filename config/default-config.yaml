@@ -1,3 +1,12 @@
+# Every agent on Claude Sonnet 5.5, except Discobot on Claude Opus 5.5 (anthropic).
+#
+# Hand-maintained copy of config/reference/sonnet-5.5.anthropic.yaml with one
+# change: the `discobot` entry under `subagents:` has model "opus@5.5".
+# Not touched by config/reference/generate.py, so later changes to
+# config/default-config.yaml are NOT picked up here automatically.
+#
+# Use it:  AGENT_CONFIG=./config/sonnet-5.5-discobot-opus.yaml docker compose up -d
+
 agent:
   # Optional. Resolution order at startup:
   #   1. provider.model  (below)
@@ -5,7 +14,11 @@ agent:
   #   3. ANTHROPIC_MODEL  (environment variable)
   #   4. Claude Code CLI built-in default
   # Leave unset to drive the model entirely from env or proxy-side mapping.
-  model: "claude-sonnet-4-6"
+  #
+  # Any model spec is accepted (see `models:` below): a concrete ID such as
+  # "claude-sonnet-4-6", a family alias "sonnet", a pinned version
+  # "sonnet@4.6", or a fallback list ["sonnet@5", "sonnet@4.6"].
+  model: "sonnet@5.5"
   system_prompt: |
     You are an identity copilot. You help teams discover, document,
     and implement identity and access management configurations.
@@ -20,7 +33,9 @@ agent:
         /Workspace/Snapshots/ Where you should store all PingAuthorize snapshots
 
   max_tokens: 8192
-  max_thinking_tokens: 10000  # Set to 0 or remove to disable extended thinking
+  # Sonnet 5.5 accepts adaptive thinking only: a token budget or
+  # "disabled" is rejected by the API.
+  thinking: adaptive
 
 provider:
   # type: "anthropic" (default) | "bedrock" | "proxy"
@@ -72,28 +87,43 @@ tools:
     # redacts all auth indirections before returning the config.
     pingauthorize:
       transport: "http"
-      url: "http://pingauthorize-mcp-server:8080/mcp"
+      # Reach the MCP server via the host's published port (8090:8080) rather
+      # than the in-Docker-network service name. This keeps the gateway able to
+      # connect regardless of which compose project started the MCP server —
+      # e.g. the standalone pingauthorize-mcp-server-go/docker-compose.yml
+      # (service "mcp-server") lives on a different network where the name
+      # "pingauthorize-mcp-server" does not resolve. The api service maps
+      # host.docker.internal via extra_hosts, so this resolves in-container.
+      url: "http://host.docker.internal:8090/mcp"
       tags: [builtin, pingauthorize]
 
     pingfederate:
       transport: "http"
-      url: "http://pingfederate-mcp-server:8080/mcp"
+      # Same rationale as pingauthorize above: reach the MCP server via the
+      # host's published port (8091:8080) rather than the in-network service
+      # name, so the gateway connects regardless of which compose project
+      # started it. Resolved in-container via the api service's extra_hosts.
+      url: "http://host.docker.internal:8091/mcp"
       tags: [builtin, pingfederate]
       # auth:
       #   type: "bearer"
       #   token_env: "PA_MCP_TOKEN"
 
+    pingidm:
+      transport: "http"
+      # Same rationale as above: reach the MCP server via the host's published
+      # port (8092:8080) rather than the in-network service name.
+      url: "http://host.docker.internal:8092/mcp"
+      tags: [builtin, pingidm]
+
+    entitlements-accelerator:
+      transport: "http"
+      # Same rationale as above: reach the MCP server via the host's published
+      # port (8093:8080) rather than the in-network service name.
+      url: "http://host.docker.internal:8093/mcp"
+      tags: [builtin, entitlements-accelerator]
+
     # Additional examples — uncomment and customise as needed.
-    #
-    # ping-idm:
-    #   transport: "http"
-    #   url: "http://host.docker.internal:3002/mcp"
-    #   tags: [optional, idm]
-    #   tool_allowlist: ["list_*", "get_*"]   # read-only
-    #   auth:
-    #     type: "header"
-    #     header_name: "X-API-Key"
-    #     token_env: "IDM_MCP_KEY"
     #
     # filesystem:
     #   transport: "stdio"
@@ -111,6 +141,16 @@ workspace_acls:
   #   mcp_servers: []           — deny all MCP access
   # The legacy ``mcp__*`` wildcard in ``tools`` is rewritten at agent-load
   # time into mcp__<server>__* globs for each allowed server.
+  #
+  # Long-term memory (see `memory:`) is granted per tool, by name, so it is
+  # independent of the mcp_servers binding. The design, analysis and
+  # discovery groups get search and save; mcp__memory__memory_delete is left
+  # to the root agent, which curates. Add it to a group's tools to let those
+  # agents delete as well, or list "memory" in mcp_servers to grant all three.
+  #
+  # Memory is one shared store per namespace, NOT partitioned by group: any
+  # group that can search sees what every other group saved. Do not grant it
+  # to a group that must stay isolated from the others (see `test`).
   groups:
     design:
       agents:
@@ -119,7 +159,8 @@ workspace_acls:
         - entitlements-ontology-designer
       read: ["/Design", "/Requirements", "/Snapshots"]
       write: ["/Design"]
-      tools: ["Read", "Write", "Edit", "Glob", "Grep", "mcp__*"]
+      tools: ["Read", "Write", "Edit", "Glob", "Grep", "mcp__*",
+              "mcp__memory__memory_search", "mcp__memory__memory_save"]
       mcp_servers: [pingauthorize]
 
     analysis:
@@ -130,7 +171,9 @@ workspace_acls:
         - knowledge-graph-explorer
       read: ["/Design", "/Snapshots"]
       write: []
-      tools: ["Read", "Glob", "Grep", "mcp__*"]
+      # Read-only on workspace files; may still record findings to memory.
+      tools: ["Read", "Glob", "Grep", "mcp__*",
+              "mcp__memory__memory_search", "mcp__memory__memory_save"]
       mcp_servers: [pingauthorize]
 
     discovery:
@@ -138,41 +181,146 @@ workspace_acls:
         - discobot
       read: ["/Discovery"]
       write: ["/Discovery", "/Requirements"]
-      tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep"]
-      mcp_servers: []   # discovery agent does not use MCP tools
+      tools: ["Read", "Write", "Edit", "Bash", "Glob", "Grep",
+              "mcp__memory__memory_search", "mcp__memory__memory_save"]
+      mcp_servers: []   # no external MCP servers; memory is granted by name above
+
+
+    idm:
+      # Works only through the PingIDM MCP server: no workspace file access,
+      # no shell, and no other MCP servers.
+      agents:
+        - pingidm-managed-object-builder
+      read: []
+      write: []
+      tools: ["mcp__*"]
+      mcp_servers: [pingidm]
+
 
     test:
       agents: []  # future test agents go here
       read: ["/Requirements", "/Snapshots", "/Test"]
       write: ["/Test"]
+      # No memory tools: memory is shared across groups, so granting it here
+      # would let test agents read design decisions and defeat the barrier.
       tools: ["Read", "Write", "Edit", "Glob", "Grep", "mcp__*"]
       mcp_servers: [pingauthorize]
 
+memory:
+  # Long-term memory that persists across sessions (agents/memory/).
+  # Within a session, context is carried by SDK session resume, not by this.
+  #
+  # provider:
+  #   "none"          memory off
+  #   "file"          markdown files in the workspace; no external services
+  #   "module:Class"  any installed MemoryProvider subclass, e.g. a Graphiti
+  #                   or Mem0 adapter — swap backends by changing this line
+  provider: "file"
+  # Isolation boundary. Memories are never shared across namespaces.
+  namespace: "default"
+  # Search memory with each user message and prepend relevant hits.
+  auto_recall: true
+  # Pass each finished turn to the provider for ingestion. Used by backends
+  # that extract memories themselves; the file provider ignores it and relies
+  # on the agent calling memory_save.
+  auto_record: true
+  recall_limit: 5
+  timeout_seconds: 5      # recall budget before the turn proceeds without it
+  # Expose mcp__memory__memory_search / memory_save / memory_delete. The root
+  # agent always gets all three; sub-agents get whichever ones their
+  # workspace_acls group lists in `tools` (see the note there).
+  tools: true
+  # Provider-specific settings.
+  options:
+    path: "Memory"        # file provider: directory, relative to the workspace
+
+models:
+  # Model catalog per provider: family -> version -> concrete model ID.
+  # Quote versions ("4.10" unquoted is parsed by YAML as the float 4.1).
+  #
+  # Model specs used by agent.model, provider.model, ANTHROPIC_MODEL,
+  # models.subagent_default, subagents[].model and agent frontmatter:
+  #   "inherit"          sub-agent uses the root agent's model
+  #   "sonnet"           family alias -> models.defaults.sonnet (else latest)
+  #   "sonnet@latest"    newest version listed for the active provider
+  #   "sonnet@4.6"       exact version
+  #   "sonnet@5"         newest 5.x (prefix match)
+  #   "sonnet@>=5"       newest version at or above 5
+  #   "claude-opus-4-6"  anything else is passed through as a concrete ID
+  #   [spec, spec, ...]  negotiation — first spec available on this provider wins
+  catalog:
+    anthropic:
+      opus:
+        "4.6": "claude-opus-4-6"
+        "5.5": "claude-opus-5-5"
+      sonnet:
+        "4.6": "claude-sonnet-4-6"
+        "5.0": "claude-sonnet-5"
+        "5.5": "claude-sonnet-5-5"
+      haiku:
+        "4.5": "claude-haiku-4-5"
+        "5.5": "claude-haiku-5-5"
+    # bedrock:
+    #   sonnet:
+    #     "4.6": "us.anthropic.claude-sonnet-4-6-<date>-v1:0"
+    # proxy:            # omit to reuse the `fallback_catalog` (anthropic)
+    #   sonnet:
+    #     "4.6": "bedrock-claude-sonnet-4-6"
+
+  # Provider whose catalog is used when the active provider has no entry.
+  # Not applied to bedrock: without a bedrock catalog, bare aliases go to the
+  # CLI's own Bedrock mapping and versioned specs fall back to "inherit".
+  fallback_catalog: "anthropic"
+
+  # Version a bare family alias ("sonnet", or frontmatter `model: sonnet`)
+  # resolves to. Bump one line here to move every agent that uses the alias.
+  defaults:
+    opus: "4.6"
+    sonnet: "5.5"
+    haiku: "4.5"
+
+  # Used by sub-agents with no `model` here and no frontmatter `model:`.
+  subagent_default: "sonnet"
+
+# Sub-agent registry. `model` (optional) overrides the definition file's
+# frontmatter. Precedence: subagents[].model > frontmatter > subagent_default.
 subagents:
   - name: "Policy Explainer"
     id: "pingauthorize-policy-explainer"
     version: "v1.0"
+    model: "sonnet@5.5"
   - name: "Policy Debugger"
     id: "pingauthorize-policy-debugger"
     version: "v1.0"
+    model: "sonnet@5.5"
   - name: "Policy Creator"
     id: "pingauthorize-policy-creator"
     version: "v1.0"
+    model: "sonnet@5.5"
   - name: "Trust Framework Designer"
     id: "pingauthorize-trust-framework-designer"
     version: "v1.0"
+    model: "sonnet@5.5"
   - name: "Trust Framework Analyser"
     id: "pingauthorize-trust-framework-attribute-analyser"
     version: "v1.0"
+    model: "sonnet@5.5"
   - name: "Ontology Designer"
     id: "entitlements-ontology-designer"
     version: "v1.0"
+    model: "sonnet@5.5"
   - name: "Knowledge Graph Explorer"
     id: "knowledge-graph-explorer"
     version: "v1.0"
+    model: "sonnet@5.5"
   - name: "Discobot"
     id: "discobot"
     version: "v1.0"
+    model: "opus@5.5"
+  - name: "PingIDM Managed Object Builder"
+    id: "pingidm-managed-object-builder"
+    version: "v1.0"
+    model: "sonnet@5.5"
 
 
 session:

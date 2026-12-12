@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pingidm": {
+      "type": "http",
+      "url": "http://localhost:8092/mcp"
+    }
+  }
+}
